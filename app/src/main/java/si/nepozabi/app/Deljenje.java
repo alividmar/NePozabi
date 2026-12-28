@@ -11,23 +11,24 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Izbrani aplikaciji (WhatsApp, Viber ...) preda eno samo datoteko: sliko seznama. Drugih datotek ne odpre. */
+/** Izbrani aplikaciji (WhatsApp, Viber ...) preda sliko seznama ali račun v PDF. Drugih datotek ne odpre. */
 public class Deljenje extends ContentProvider {
-    static final Uri NASLOV = Uri.parse("content://si.nepozabi.app.deljenje/seznam.jpg");
+    static final Uri NASLOV = Uri.parse("content://si.nepozabi.app.deljenje/seznam.jpg"), RACUN = Uri.parse("content://si.nepozabi.app.deljenje/racun.pdf");
 
-    static File datoteka(android.content.Context c) { return new File(c.getCacheDir(), "seznam.jpg"); }
+    static File datoteka(android.content.Context c, boolean pdf) { return new File(c.getCacheDir(), pdf ? "racun.pdf" : "seznam.jpg"); }
+    private static boolean pdf(Uri u) { return "/racun.pdf".equals(u.getPath()); }
 
     @Override public boolean onCreate() { return true; }
-    @Override public String getType(Uri u) { return "image/jpeg"; }
+    @Override public String getType(Uri u) { return pdf(u) ? "application/pdf" : "image/jpeg"; }
 
     @Override public ParcelFileDescriptor openFile(Uri u, String mode) throws FileNotFoundException {
-        if (!"/seznam.jpg".equals(u.getPath()) || !"r".equals(mode)) throw new FileNotFoundException();
-        return ParcelFileDescriptor.open(datoteka(getContext()), ParcelFileDescriptor.MODE_READ_ONLY);
+        if (!pdf(u) && !"/seznam.jpg".equals(u.getPath()) || !"r".equals(mode)) throw new FileNotFoundException();
+        return ParcelFileDescriptor.open(datoteka(getContext(), pdf(u)), ParcelFileDescriptor.MODE_READ_ONLY);
     }
 
     @Override public Cursor query(Uri u, String[] p, String s, String[] a, String o) {
         MatrixCursor c = new MatrixCursor(new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE});
-        c.addRow(new Object[]{"seznam.jpg", datoteka(getContext()).length()});
+        c.addRow(new Object[]{pdf(u) ? "racun.pdf" : "seznam.jpg", datoteka(getContext(), pdf(u)).length()});
         return c;
     }
 

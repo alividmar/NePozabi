@@ -81,7 +81,10 @@ final class Opomniki {
                 long n = o.optLong("next");
                 if (n > 0 && tiho(n, s) <= zdaj) {
                     o.put("due", true);
-                    o.put("next", s.optBoolean("nag", true) ? Casi.naslednji(n, zdaj, o.optInt("rep")) : 0);
+                    long nasl = s.optBoolean("nag", true) ? Casi.naslednji(n, zdaj, o.optInt("rep")) : 0, iztek = o.optLong("exp");
+                    // Garancija: opomni mesec in teden prej, po izteku pa ne več
+                    if (vrsta(d, o).equals("gar") && nasl > iztek) nasl = 0;
+                    o.put("next", nasl);
                     novi.add(o.optString("id"));
                 } else if (poZagonu && o.optBoolean("due") && tiho(zdaj, s) == zdaj) novi.add(o.optString("id"));
                 if (o.optBoolean("due")) vseh++;
@@ -113,10 +116,16 @@ final class Opomniki {
                 .setContentText(sl ? "Tako te bom opomnil." : "This is how I will remind you.").build());
     }
 
+    private static String vrsta(JSONObject d, JSONObject o) { return Shramba.seznam(d, o.optString("list")).optString("t"); }
+
     static void narejeno(Context c, String id) {
         JSONObject d = Shramba.beri(c), o = Shramba.stvar(d, id);
         if (o == null) return;
-        try { o.put("done", true).put("doneAt", System.currentTimeMillis()).put("due", false).put("next", 0); } catch (JSONException ignored) { }
+        try {
+            // Garancija ostane na seznamu, umakne se samo obvestilo
+            if (vrsta(d, o).equals("gar")) o.put("due", false);
+            else o.put("done", true).put("doneAt", System.currentTimeMillis()).put("due", false).put("next", 0);
+        } catch (JSONException ignored) { }
         koncaj(c, d);
     }
 
@@ -175,15 +184,24 @@ final class Opomniki {
         String sez = l.optString("name", sl ? "NePozabi" : "Badger Me"), op = o.optString("note").trim();
         int rep = Shramba.nast(d).optBoolean("nag", true) ? o.optInt("rep") : 0;
         String kdaj = rep == 0 ? "" : " · " + (sl ? rep == 1 ? "vsak dan, dokler ne potrdiš" : "spet čez " + zaCas(rep, true) : rep == 1 ? "daily until done" : "again in " + zaCas(rep, false));
+        String t = l.optString("t"), kdo = o.optString("who").trim(), gumb = sl ? "Narejeno" : "Done";
+        if (t.equals("gar")) {
+            kdaj = " · " + (sl ? "poteče " : "expires ") + java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, sl ? new java.util.Locale("sl") : java.util.Locale.UK).format(new java.util.Date(o.optLong("exp")));
+            op = "";
+            gumb = sl ? "V redu" : "OK";
+        } else if (t.equals("pos")) {
+            if (!kdo.isEmpty()) { kdaj = " · " + kdo; op = ""; }
+            gumb = sl ? "Vrnjeno" : "Returned";
+        }
         Notification.Builder b = graditelj(c)
                 .setContentTitle(ime.isEmpty() ? (sl ? "Poglej sliko" : "See the photo") : ime)
                 .setContentText(op.isEmpty() ? sez + kdaj : op)
                 .setSubText(op.isEmpty() ? null : sez)
                 .setContentIntent(odpri(c, id))
                 .setAutoCancel(false)
-                .addAction(gumb(c, sl ? "Narejeno" : "Done", NAREJENO, id))
+                .addAction(gumb(c, gumb, NAREJENO, id))
                 .addAction(gumb(c, (sl ? "Odloži " : "Snooze ") + zaCas(l.optInt("snz", 1), sl), ODLOZI, id))
-                .addAction(new Notification.Action.Builder(0, sl ? "Izberi čas" : "Pick time", odpri(c, id)).build());
+                .addAction(new Notification.Action.Builder(0, t.isEmpty() ? sl ? "Izberi čas" : "Pick time" : sl ? "Odpri" : "Open", odpri(c, id)).build());
         File f = new File(Shramba.slike(c), id + "_t.jpg");
         if (o.optBoolean("photo") && f.exists()) b.setLargeIcon(BitmapFactory.decodeFile(f.getPath()));
         if (vec && Build.VERSION.SDK_INT >= 26) b.setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY);

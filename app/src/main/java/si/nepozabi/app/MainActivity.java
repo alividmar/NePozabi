@@ -274,10 +274,11 @@ public class MainActivity extends Activity {
                 Intent s = new Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, o.optString("text"));
                 String b = o.optString("b");
                 if (b.isEmpty()) s.setType("text/plain");
-                else try (FileOutputStream f = new FileOutputStream(Deljenje.datoteka(this))) {
+                else try (FileOutputStream f = new FileOutputStream(Deljenje.datoteka(this, o.optBoolean("pdf")))) {
                     f.write(Base64.decode(b, Base64.DEFAULT));
-                    s.setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, Deljenje.NASLOV).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    s.setClipData(ClipData.newRawUri("", Deljenje.NASLOV));
+                    Uri naslov = o.optBoolean("pdf") ? Deljenje.RACUN : Deljenje.NASLOV;
+                    s.setType(o.optBoolean("pdf") ? "application/pdf" : "image/jpeg").putExtra(Intent.EXTRA_STREAM, naslov).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    s.setClipData(ClipData.newRawUri("", naslov));
                 } catch (IOException | IllegalArgumentException e) { s.setType("text/plain"); }
                 zazeni(Intent.createChooser(s, null), 0);
                 break;

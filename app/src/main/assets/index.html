@@ -51,6 +51,15 @@ svg{display:block;flex:none}[hidden]{display:none!important}
 .oz{background:#fde5cb;color:#5c2d00;border-radius:18px;padding:14px;margin-bottom:10px;width:100%;text-align:left;font-weight:600}.oz small{display:block;font-weight:400;margin-top:2px}
 .ure{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px;margin-bottom:8px}.ure input{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 6px;flex:1;min-width:0;font-size:15px}.ure input::-webkit-calendar-picker-indicator{margin:0;width:16px}
 .jz{display:flex;align-items:center;gap:12px;width:100%;min-height:104px;margin-top:22px;border-radius:24px;background:#1f7a54;color:#fff;padding:8px 12px 8px 20px;text-align:left}.jz div{flex:1}.jz b{font-size:19px;display:block}.jz small{font-size:14px;display:block;margin-top:3px}.jz img{height:88px;display:block}
+/* iskanje, garancije */
+.isk{display:flex;align-items:center;gap:10px;margin:0 16px 12px;height:50px;border-radius:16px;background:var(--soft);padding:0 6px 0 14px;flex:none;color:var(--mut)}.isk input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:17px;color:var(--text)}.isk button{width:44px;height:44px;display:grid;place-items:center}.isk:focus-within{box-shadow:inset 0 0 0 2px var(--c)}
+.trak{height:7px;border-radius:4px;background:var(--soft);margin-top:7px;overflow:hidden}.trak i{display:block;height:100%;min-width:7px;background:var(--c);border-radius:4px}.trak.m i{background:var(--red)}.pot .sl{opacity:.55;filter:grayscale(1)}
+.vrs{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);border-radius:18px;padding:11px 13px;margin-top:10px}.vrs .ic{width:48px;height:48px}.vrs b{display:block;font-size:17px}.vrs small{color:var(--mut);font-size:14px;display:block}
+.op.p{grid-template-columns:repeat(5,1fr)}.op.p button{padding:4px 2px;font-size:15px}.dva{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.velb{display:block;width:100%;position:relative;border-radius:20px}.velb span{position:absolute;right:10px;bottom:22px;width:46px;height:46px;border-radius:26%;background:rgba(10,16,14,.65);color:#fff;display:grid;place-items:center}
+.pov{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,16,14,.7);color:#fff;border-radius:15px;height:46px;padding:0 16px;font-weight:700}
+#bluc.on{background:#fff;color:#18211f}.vid{touch-action:none}
+#zm{max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden;touch-action:none}#zm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:0 0;will-change:transform}#zm button{position:absolute;left:16px;top:14px;width:52px;height:52px;border-radius:26%;background:rgba(40,50,47,.85);color:#fff;display:grid;place-items:center}
 /* spodnje okno */
 dialog{border:0;color:var(--text);background:var(--sheet);width:100%;max-width:560px;max-height:92%;margin:auto auto 0;border-radius:28px 28px 0 0;padding:20px 18px calc(18px);overflow-y:auto}
 dialog::backdrop{background:rgba(5,10,8,.55)}
@@ -75,6 +84,7 @@ dialog::backdrop{background:rgba(5,10,8,.55)}
 <main class="zas" id="sez" hidden></main>
 <main class="zas nas" id="nas" hidden></main>
 <dialog id="dl"></dialog>
+<dialog id="zm"></dialog>
 <div class="ob" id="ob" role="status" hidden></div>
 <input type="file" id="gal" accept="image/*" hidden>
 <script>
@@ -94,7 +104,8 @@ const IKONA=/^sl/i.test(navigator.language||'')?'NePozabi':'Badger Me';   // ime
 const IK={cart:'<path d="M3 4h2.500l2.200 11h10.300l2-8H6.400"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/>',tag:'<path d="M12 3H4v8l9.500 9.500 8-8zM8 7.500v.01"/>',bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',
 home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',car:'<path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M7 16v2.500M17 16v2.500"/>',tool:'<path d="M14.500 6a4 4 0 015-1l-2.500 2.500 1.500 1.500L21 6.500a4 4 0 01-5.500 5L8 19a2 2 0 01-3-3l7.500-7.500z"/>',heart:'<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/>',book:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/>',
 list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',ok:'<path d="M5 13l4.500 4.500L19 7"/>',dn:'<path d="M6 9l6 6 6-6"/>',clk:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',shr:'<path d="M12 15V4M8 7.500L12 4l4 3.500M5 13v7h14v-7"/>',gal:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M15 5l-7 7 7 7"/>'};
-const LIK=['cart','tag','bell','home','car','tool','heart','book'];
+Object.assign(IK,{sht:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2.200 2.200L15.500 10"/>',roke:'<circle cx="8" cy="8" r="3"/><path d="M3 19c0-4 2-6 5-6s5 2 5 6M15 9h6M18.500 6.500L21 9l-2.500 2.500"/>',luc:'<path d="M8 3h8v4l-2 3v11h-4V10L8 7zM8 7h8"/>',xx:'<path d="M6 6l12 12M18 6L6 18"/>',msg:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',lupa:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>'});
+const LIK=['cart','tag','bell','home','car','tool','heart','book','sht','roke'];
 const I=(k,w,s)=>`<svg width="${w||24}" height="${w||24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[k]||IK.bell}</svg>`;
 const ikona=(l,w)=>`<span class="ic c${l.c}">${I(l.i,w)}</span>`;
 const sez=id=>D.lists.find(l=>l.id===id)||D.lists[0];
@@ -119,7 +130,24 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 // Po polnoči (do 4h) »jutri« še vedno pomeni zjutraj, ko se zbudiš
 const noc=()=>new Date().getHours()<4?1:0;
 function prvi(l){ if(!l.rem) return 0; let t=ob(Math.max(0,l.first-noc()),l.at); if(t<=Date.now()) t=ob(1,l.at); return t; }
-function stanje(x){ if(x.done) return T('narejeno ','done ')+(x.doneAt?kdaj(x.doneAt).replace(/ \S+$/,''):''); return x.due?T('čaka nate','waiting for you'):x.next?kdaj(x.next):dodano(x.created); }
+const pd=t=>{ const d=new Date(t); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const dan=t=>new Date(t).toLocaleDateString(slo()?'sl-SI':'en-GB',{day:'numeric',month:'numeric',year:'numeric'});
+const vDan=v=>{ const a=String(v||'').split('-').map(Number); return a.length===3&&a[0]>1970&&a[0]<2200?new Date(a[0],a[1]-1,a[2],12).getTime():0; };
+const plusLet=(t,n)=>{ const d=new Date(t); d.setFullYear(d.getFullYear()+n); d.setHours(12,0,0,0); return d.getTime(); };
+const mn=(n,a,b,c,d)=>n+' '+(n%100===1?a:n%100===2?b:n%100===3||n%100===4?c:d);
+const leta=n=>T(mn(n,'leto','leti','leta','let'),n+(n===1?' year':' years'));
+// Koliko časa še velja garancija ali dokument
+function velja(e){
+  if(!e) return T('brez datuma','no date'); const n=dniMed(e); if(n<0) return T('poteklo ','expired ')+dan(e); if(n===0) return T('poteče danes','expires today');
+  if(n<60) return T('še ','')+dni(n)+T('',' left');
+  const a=new Date(), b=new Date(e); let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(); if(b.getDate()<a.getDate()) m--;
+  const l=Math.floor(m/12), o=m%12; if(!l) return T('še '+mn(m,'mesec','meseca','mesece','mesecev'),m+' months left');
+  return T('še ','')+leta(l)+(o?T(' in ',' ')+o+T(' mes.',' mo'):'')+T('',' left');
+}
+const potek=x=>!!x.exp&&dniMed(x.exp)<0;
+function stanje(x){
+  const v=sez(x.list).t; if(v==='gar') return velja(x.exp);
+  if(v==='pos'){ const k=x.who?x.who+' · ':''; return k+(x.done?T('vrnjeno ','returned ')+(x.doneAt?dan(x.doneAt):''):x.due?T('rok je mimo','overdue'):x.next?T('do ','until ')+dan(x.next):T('brez roka','no due date')); } if(x.done) return T('narejeno ','done ')+(x.doneAt?kdaj(x.doneAt).replace(/ \S+$/,''):''); return x.due?T('čaka nate','waiting for you'):x.next?kdaj(x.next):dodano(x.created); }
 
 // ─── Podatki ───
 function novi(){
@@ -133,10 +161,10 @@ function novi(){
 function precisti(d){
   const n=novi(), idok=/^[a-z0-9]{1,24}$/, st=(v,a,b,p)=>Number.isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):p;
   const s=Object.assign(n.set,d.set||{});
-  const lists=(d.lists||[]).filter(l=>l&&idok.test(l.id)).map(l=>({id:l.id,name:String(l.name||'?').slice(0,40),c:st(l.c,0,7,0),i:LIK.includes(l.i)?l.i:'bell',rem:!!l.rem,at:st(l.at,0,1439,540),first:st(l.first,0,365,1),rep:st(l.rep,-24,365,1),snz:st(l.snz,-24,365,1)||1}));
+  const lists=(d.lists||[]).filter(l=>l&&idok.test(l.id)).map(l=>({id:l.id,name:String(l.name||'?').slice(0,40),c:st(l.c,0,7,0),i:LIK.includes(l.i)?l.i:'bell',rem:!!l.rem,at:st(l.at,0,1439,540),first:st(l.first,0,365,1),rep:st(l.rep,-24,365,1),snz:st(l.snz,-24,365,1)||1,t:l.t==='gar'||l.t==='pos'?l.t:''}));
   if(!lists.length) lists.push(...n.lists);
   const ids=new Set(lists.map(l=>l.id));
-  const items=(d.items||[]).filter(x=>x&&idok.test(x.id)).map(x=>({id:x.id,list:ids.has(x.list)?x.list:lists[0].id,name:String(x.name||'').slice(0,200),note:String(x.note||'').slice(0,4000),photo:!!x.photo,created:+x.created||Date.now(),done:!!x.done,doneAt:+x.doneAt||0,next:+x.next||0,rep:st(x.rep,-24,365,0),due:!!x.due}));
+  const items=(d.items||[]).filter(x=>x&&idok.test(x.id)).map(x=>({id:x.id,list:ids.has(x.list)?x.list:lists[0].id,name:String(x.name||'').slice(0,200),note:String(x.note||'').slice(0,4000),photo:!!x.photo,created:+x.created||Date.now(),done:!!x.done,doneAt:+x.doneAt||0,next:+x.next||0,rep:st(x.rep,-24,365,0),due:!!x.due,who:String(x.who||'').slice(0,80),buy:+x.buy||0,exp:+x.exp||0}));
   return {v:1,set:{lang:s.lang==='sl'||s.lang==='en'?s.lang:'',theme:s.theme==='dark'?'dark':'light',quiet:!!s.quiet,qf:st(s.qf,0,1439,1320),qt:st(s.qt,0,1439,420),nag:!!s.nag},lists,items};
 }
 window.natData=function(d,i){
@@ -154,7 +182,7 @@ window.natData=function(d,i){
 window.natOpen=function(id){
   if(!D){ cakaOdpri=id; return; }
   zapri(); const x=stv(id);
-  if(x){ cur=x.list; pojdi('sez'); casi(x); } else { const c=D.items.find(y=>y.due&&!y.done); if(c) cur=c.list; pojdi('sez'); }
+  if(x){ cur=x.list; pojdi('sez'); odpriOpomnik(x); } else { const c=D.items.find(y=>y.due&&!y.done); if(c) cur=c.list; pojdi('sez'); }
 };
 window.natPhoto=function(id){ const x=stv(id); if(x){ x.pv=Date.now(); if(zaslon==='sez') narisi(); document.querySelectorAll('img[data-id="'+id+'"]').forEach(m=>{ m.src=slika(x,m.dataset.t); }); } };
 function tema(){ document.documentElement.dataset.t=D.set.theme; document.documentElement.lang=slo()?'sl':'en'; nat('bar',{dark:zaslon==='kam'||D.set.theme==='dark'}); }
@@ -168,38 +196,53 @@ function narisi(){ if(zaslon==='kam') rKam(); else if(zaslon==='sez') rSez(); el
 function rKam(){
   const k=$('kam'); let v=$('vid');
   if(!v){
-    k.innerHTML='<div class="vid"><video id="vid" autoplay muted playsinline></video><div class="brez" id="brez" hidden></div><div class="blisk" id="blisk"></div><div class="top"><button id="bgal">'+I('gal')+'</button><button id="bpen">'+I('pen')+'</button><button id="bset">'+I('set')+'</button></div></div><div class="dno"><p></p><div class="sprz"></div><button class="vsi"></button></div>';
-    $('bgal').onclick=()=>$('gal').click(); $('bpen').onclick=()=>brezSlike(); $('bset').onclick=()=>pojdi('nas'); k.querySelector('.vsi').onclick=()=>pojdi('sez');
+    k.innerHTML='<div class="vid"><video id="vid" autoplay muted playsinline></video><div class="brez" id="brez" hidden></div><div class="blisk" id="blisk"></div><div class="top"><button id="bgal">'+I('gal')+'</button><button id="bpen">'+I('pen')+'</button><button id="bluc" hidden>'+I('luc')+'</button><button id="bset">'+I('set')+'</button></div><button class="pov" id="pov" hidden></button></div><div class="dno"><p></p><div class="sprz"></div><button class="vsi"></button></div>';
+    $('bgal').onclick=()=>$('gal').click(); $('bpen').onclick=()=>brezSlike(); $('bset').onclick=()=>pojdi('nas'); $('bluc').onclick=()=>luc(!lucG); $('pov').onclick=()=>povKam(1); prsti(k.querySelector('.vid'),f=>povKam(kz*f)); k.querySelector('.vsi').onclick=()=>pojdi('sez');
   }
-  $('bgal').setAttribute('aria-label',T('Slika iz galerije','Photo from gallery')); $('bpen').setAttribute('aria-label',T('Vpiši brez slike','Add without a photo')); $('bset').setAttribute('aria-label',T('Nastavitve','Settings'));
+  $('bgal').setAttribute('aria-label',T('Slika iz galerije','Photo from gallery')); $('bpen').setAttribute('aria-label',T('Vpiši brez slike','Add without a photo')); $('bset').setAttribute('aria-label',T('Nastavitve','Settings')); $('bluc').setAttribute('aria-label',T('Svetilka','Torch')); $('pov').setAttribute('aria-label',T('Ponastavi povečavo','Reset zoom'));
   k.querySelector('.dno p').textContent=T('Izberi seznam in slika je shranjena','Tap a list to take and save the photo');
-  k.querySelector('.sprz').innerHTML=D.lists.map(l=>`<button data-l="${l.id}">${ikona(l,40)}<b>${esc(l.name)}</b><small>${l.rem?esc(l.rep?pon(l.rep)+(l.rep>0?' '+ura(l.at):''):kdaj(prvi(l))):T('brez opomnika','no reminder')}</small></button>`).join('');
+  k.querySelector('.sprz').innerHTML=D.lists.map(l=>`<button data-l="${l.id}">${ikona(l,40)}<b>${esc(l.name)}</b><small>${l.t==='gar'?T('računi, dokumenti','receipts, documents'):l.rem?esc(l.rep?pon(l.rep)+(l.rep>0?' '+ura(l.at):''):kdaj(prvi(l))):T('brez opomnika','no reminder')}</small></button>`).join('');
   k.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>slikaj(b.dataset.l));
   const n=D.items.filter(x=>!x.done).length;
   k.querySelector('.vsi').innerHTML=I('list',22)+T('Moji seznami','My lists')+(n?`<span class="st">${n}</span>`:'');
 }
+let isk='', iskOn=false;
+const gol=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function rSez(){
-  const l=sez(cur), vse=D.items.filter(x=>x.list===l.id), a=vse.filter(x=>!x.done).sort((x,y)=>(y.due-x.due)||y.created-x.created), n=vse.filter(x=>x.done).sort((x,y)=>y.doneAt-x.doneAt);
-  const e=$('sez'), sc=e.querySelector('.tel'), top=sc&&e.dataset.l===l.id?sc.scrollTop:0, zs=e.querySelector('.zav')?e.querySelector('.zav').scrollLeft:0; e.dataset.l=l.id; e.className='zas c'+l.c;
-  const kos=x=>`<div class="kos${x.done?' nar':''}"><button class="sl" data-o="${x.id}" aria-label="${esc(x.name||T('Odpri','Open'))}">${x.photo?`<img loading="lazy" alt="" src="${slika(x,1)}">`:`<span class="nap">${esc(x.name)}</span>`}</button><button class="klj" data-k="${x.id}" role="checkbox" aria-checked="${x.done}" aria-label="${T('Narejeno','Done')}"><i>${I('ok',24,3)}</i></button>${x.name?`<b>${esc(x.name)}</b>`:'<b hidden></b>'}<small class="${x.due&&!x.done?'caka':''}">${esc(stanje(x))}</small></div>`;
-  e.innerHTML=`<div class="gl"><h1>${esc(l.name)}</h1><button id="sp" aria-label="${T('Pošlji seznam','Share list')}">${I('shr')}</button><button id="sn" aria-label="${T('Nastavitve','Settings')}">${I('set')}</button></div>
-  <div class="zav">${D.lists.map(q=>{ const c=D.items.filter(x=>x.list===q.id&&!x.done).length; return `<button data-z="${q.id}" class="c${q.c}${q.id===l.id?' on':''}">${I(q.i,20)}${esc(q.name)}${c?`<span class="st">${c}</span>`:''}</button>`; }).join('')}</div>
-  <div class="tel">${a.length?`<div class="mreza">${a.map(kos).join('')}</div>`:`<div class="praz">${ikona(l,44)}<p>${n.length?T('Vse je narejeno.','All done.'):T('Seznam je prazen. Slikaj prvo stvar.','This list is empty. Take the first photo.')}</p></div>`}
-  ${n.length?`<div class="raz"><span>${T('Narejeno','Done')} (${n.length})</span><button id="pob">${T('Pobriši','Clear')}</button></div><div class="mreza">${n.map(kos).join('')}</div>`:''}</div>
-  <button class="plk" id="fk" aria-label="${T('Slikaj','Take photo')}">${I('cam',34)}</button>`;
-  e.querySelector('.tel').scrollTop=top; const zv=e.querySelector('.zav'); zv.scrollLeft=zs; const on=zv.querySelector('.on'); if(on.offsetLeft+on.offsetWidth>zv.scrollLeft+zv.clientWidth||on.offsetLeft<zv.scrollLeft) zv.scrollLeft=on.offsetLeft-16;
+  const l=sez(cur), st=D.items.filter(x=>x.list===l.id).length, e=$('sez'), isti=e.dataset.l===l.id, zs=e.querySelector('.zav')?e.querySelector('.zav').scrollLeft:0, sc=e.querySelector('.tel'), top=sc&&isti?sc.scrollTop:0;
+  if(!isti){ isk=''; iskOn=false; } if(!st) isk='';
+  e.dataset.l=l.id; e.className='zas c'+l.c;
+  const kaze=st>0&&(l.t==='gar'||iskOn);
+  e.innerHTML=`<div class="gl"><h1>${esc(l.name)}</h1>${l.t!=='gar'&&st>3?`<button id="sq" aria-label="${T('Išči','Search')}">${I('lupa')}</button>`:''}<button id="sp" aria-label="${T('Pošlji seznam','Share list')}">${I('shr')}</button><button id="sn" aria-label="${T('Nastavitve','Settings')}">${I('set')}</button></div>
+  <div class="zav">${D.lists.map(q=>{ const c=D.items.filter(x=>x.list===q.id&&!x.done&&!(q.t==='gar'&&potek(x))).length; return `<button data-z="${q.id}" class="c${q.c}${q.id===l.id?' on':''}">${I(q.i,20)}${esc(q.name)}${c?`<span class="st">${c}</span>`:''}</button>`; }).join('')}</div>
+  ${kaze?`<div class="isk">${I('lupa',22)}<input id="iq" type="text" maxlength="60" enterkeyhint="search" autocomplete="off" placeholder="${T('Išči','Search')}" aria-label="${T('Išči','Search')}"><button id="ix" aria-label="${T('Počisti iskanje','Clear search')}" ${isk||iskOn?'':'hidden'}>${I('xx',20)}</button></div>`:''}
+  <div class="tel"></div><button class="plk" id="fk" aria-label="${T('Slikaj','Take photo')}">${I('cam',34)}</button>`;
+  rMreza(l); e.querySelector('.tel').scrollTop=top;
+  const zv=e.querySelector('.zav'); zv.scrollLeft=zs; const on=zv.querySelector('.on'); if(on.offsetLeft+on.offsetWidth>zv.scrollLeft+zv.clientWidth||on.offsetLeft<zv.scrollLeft) zv.scrollLeft=on.offsetLeft-16;
   $('sp').onclick=()=>poslji(l); $('sn').onclick=()=>pojdi('nas'); $('fk').onclick=()=>pojdi('kam');
+  if($('sq')) $('sq').onclick=()=>{ iskOn=!iskOn; isk=''; rSez(); if(iskOn) $('iq').focus(); };
+  if(kaze){ const q=$('iq'); q.value=isk; q.oninput=()=>{ isk=q.value; $('ix').hidden=!isk&&!iskOn; rMreza(l); }; q.onkeydown=v=>{ if(v.key==='Enter') q.blur(); }; $('ix').onclick=()=>{ isk=''; iskOn=false; rSez(); }; }
   e.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{ cur=b.dataset.z; rSez(); });
-  e.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>podrobno(stv(b.dataset.o)));
-  e.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>kljukica(stv(b.dataset.k)));
-  if(n.length) $('pob').onclick=()=>{ const st=D.items; D.items=D.items.filter(x=>!(x.list===l.id&&x.done)); shrani(); rSez(); obvesti(T('Narejeno je pobrisano','Done items cleared'),()=>{ D.items=st; shrani(); narisi(); }); };
+}
+function rMreza(l){
+  const g=l.t==='gar', bes=gol(isk).split(/\s+/).filter(Boolean), vse=D.items.filter(x=>x.list===l.id&&bes.every(b=>gol(x.name+' '+x.note+' '+x.who).includes(b)));
+  const prec=x=>g?potek(x):x.done, a=vse.filter(x=>!prec(x)).sort(g?(x,y)=>(x.exp||9e15)-(y.exp||9e15)||y.created-x.created:(x,y)=>(y.due-x.due)||y.created-x.created), n=vse.filter(prec).sort(g?(x,y)=>y.exp-x.exp:(x,y)=>y.doneAt-x.doneAt), t=$('sez').querySelector('.tel');
+  const trak=x=>{ if(!g||!x.exp||potek(x)) return ''; const od=x.buy&&x.buy<x.exp?x.buy:x.created, p=Math.max(0,Math.min(100,(x.exp-Date.now())/Math.max(1,x.exp-od)*100)); return `<div class="trak${dniMed(x.exp)<=30?' m':''}"><i style="width:${p.toFixed(0)}%"></i></div>`; };
+  const rd=x=>g?!potek(x)&&!!x.exp&&dniMed(x.exp)<=30:x.due&&!x.done;
+  const kos=x=>`<div class="kos${x.done&&!g?' nar':''}${g&&potek(x)?' pot':''}"><button class="sl" data-o="${x.id}" aria-label="${esc(x.name||T('Odpri','Open'))}">${x.photo?`<img loading="lazy" alt="" src="${slika(x,1)}">`:`<span class="nap">${esc(x.name)}</span>`}</button>${g?'':`<button class="klj" data-k="${x.id}" role="checkbox" aria-checked="${x.done}" aria-label="${l.t==='pos'?T('Vrnjeno','Returned'):T('Narejeno','Done')}"><i>${I('ok',24,3)}</i></button>`}${x.name?`<b>${esc(x.name)}</b>`:'<b hidden></b>'}<small class="${rd(x)?'caka':''}">${esc(stanje(x))}</small>${trak(x)}</div>`;
+  const prazno=bes.length?T('Ni zadetkov.','Nothing found.'):n.length?(g?T('Vse je poteklo.','Everything has expired.'):l.t==='pos'?T('Vse je vrnjeno.','Everything is back.'):T('Vse je narejeno.','All done.')):g?T('Slikaj prvi račun ali dokument.','Take a photo of your first receipt or document.'):l.t==='pos'?T('Nič ni posojeno. Slikaj, preden daš iz rok.','Nothing lent out. Take a photo before you hand it over.'):T('Seznam je prazen. Slikaj prvo stvar.','This list is empty. Take the first photo.');
+  t.innerHTML=(a.length?`<div class="mreza">${a.map(kos).join('')}</div>`:bes.length&&n.length?'':`<div class="praz">${ikona(l,44)}<p>${prazno}</p></div>`)+
+  (n.length?`<div class="raz"><span>${g?T('Poteklo','Expired'):l.t==='pos'?T('Vrnjeno','Returned'):T('Narejeno','Done')} (${n.length})</span>${g||bes.length?'':`<button id="pob">${T('Pobriši','Clear')}</button>`}</div><div class="mreza">${n.map(kos).join('')}</div>`:'');
+  t.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>podrobno(stv(b.dataset.o)));
+  t.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>kljukica(stv(b.dataset.k)));
+  if($('pob')) $('pob').onclick=()=>{ const st=D.items; D.items=D.items.filter(x=>!(x.list===l.id&&x.done)); shrani(); rSez(); obvesti(T('Pobrisano','Cleared'),()=>{ D.items=st; shrani(); narisi(); }); };
 }
 function kljukica(x){
   const prej=Object.assign({},x);
   if(x.done){ const l=sez(x.list); Object.assign(x,{done:false,doneAt:0,created:Date.now(),due:false,next:prvi(l),rep:l.rem?l.rep:0}); }
   else Object.assign(x,{done:true,doneAt:Date.now(),due:false,next:0});
   shrani(); narisi();
-  obvesti(x.done?T('Narejeno','Done'):T('Spet na seznamu','Back on the list'),()=>{ Object.assign(x,prej); shrani(); narisi(); });
+  obvesti(x.done?(sez(x.list).t==='pos'?T('Vrnjeno','Returned'):T('Narejeno','Done')):T('Spet na seznamu','Back on the list'),()=>{ Object.assign(x,prej); shrani(); narisi(); });
 }
 let obT=null;
 function obvesti(t,razv){
@@ -210,14 +253,23 @@ function obvesti(t,razv){
 
 // ─── Kamera ───
 let tok=null, vidno=true, zah=0;
-function ustavi(){ zah++; if(tok){ tok.getTracks().forEach(t=>t.stop()); tok=null; } const v=$('vid'); if(v) v.srcObject=null; }
+let kz=1, lucG=false;
+// Povečava z dvema prstoma; shrani se natanko tisto, kar je vidno
+function povKam(z){ kz=Math.max(1,Math.min(6,z)); if(kz<1.04) kz=1; const v=$('vid'), p=$('pov'); if(!v) return; v.style.transform=kz>1?'scale('+kz+')':''; p.hidden=kz===1; p.textContent=kz.toFixed(1).replace('.',slo()?',':'.')+'×'; }
+function prsti(e,fn){ const t=new Map(); let r=0; const d=()=>{ const [a,b]=[...t.values()]; return Math.hypot(a.x-b.x,a.y-b.y); };
+  e.addEventListener('pointerdown',v=>{ t.set(v.pointerId,{x:v.clientX,y:v.clientY}); if(t.size===2) r=d(); });
+  e.addEventListener('pointermove',v=>{ if(!t.has(v.pointerId)) return; t.set(v.pointerId,{x:v.clientX,y:v.clientY}); if(t.size===2){ const n=d(); if(r>0&&n>0) fn(n/r); r=n; } });
+  for(const k of ['pointerup','pointercancel','pointerleave']) e.addEventListener(k,v=>{ t.delete(v.pointerId); }); }
+async function luc(on){ const s=tok&&tok.getVideoTracks()[0]; if(!s) return; try{ await s.applyConstraints({advanced:[{torch:on}]}); lucG=on; }catch(e){ lucG=false; } const b=$('bluc'); b.classList.toggle('on',lucG); b.setAttribute('aria-pressed',lucG); }
+function imaLuc(){ const s=tok&&tok.getVideoTracks()[0], b=$('bluc'); let c={}; try{ c=s&&s.getCapabilities?s.getCapabilities():{}; }catch(e){} lucG=false; b.classList.remove('on'); b.hidden=!c.torch; }
+function ustavi(){ zah++; if($('vid')) povKam(1); if(tok){ tok.getTracks().forEach(t=>t.stop()); tok=null; } const v=$('vid'); if(v) v.srcObject=null; }
 async function kamera(drugic){
   if(!vidno||zaslon!=='kam'||tok) return;
   const z=++zah;
   try{
     const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1440}}});
     if(z!==zah||!vidno||zaslon!=='kam'){ s.getTracks().forEach(t=>t.stop()); return; }
-    tok=s; $('vid').srcObject=s; $('brez').hidden=true;
+    tok=s; $('vid').srcObject=s; $('brez').hidden=true; $('vid').onloadeddata=imaLuc; imaLuc();
   }catch(e){
     if(z!==zah) return;
     if(!drugic&&e&&(e.name==='NotReadableError'||e.name==='AbortError')){ setTimeout(()=>{ if(z===zah) kamera(true); },700); return; }
@@ -234,8 +286,9 @@ function vJpg(src,sx,sy,sw,sh,max,q){
   return c.toDataURL('image/jpeg',q).split(',')[1];
 }
 function dodaj(l,src,sx,sy,sw,sh){
-  const x={id:nid(),list:l.id,name:'',note:'',photo:!!src,created:Date.now(),done:false,doneAt:0,next:prvi(l),rep:l.rem?l.rep:0,due:false};
-  if(src){ x.pv=x.created; const t=vJpg(src,sx,sy,sw,sh,480,.8); nat('photo',{id:x.id,b:vJpg(src,sx,sy,sw,sh,1600,.85),t}); Object.defineProperty(x,'mini',{value:'data:image/jpeg;base64,'+t}); }
+  const x={id:nid(),list:l.id,name:'',note:'',photo:!!src,created:Date.now(),done:false,doneAt:0,next:prvi(l),rep:l.rem?l.rep:0,due:false,who:'',buy:0,exp:0};
+  if(l.t==='gar'){ x.buy=ob(0,720); x.exp=plusLet(x.buy,2); }
+  if(src){ x.pv=x.created; const t=vJpg(src,sx,sy,sw,sh,480,.8); nat('photo',{id:x.id,b:vJpg(src,sx,sy,sw,sh,l.t==='gar'?2400:1600,l.t==='gar'?.9:.85),t}); Object.defineProperty(x,'mini',{value:'data:image/jpeg;base64,'+t}); }
   D.items.push(x); return x;
 }
 function koncajDodaj(x){ shrani(); rKam(); if(x.next) nat('notif'); }
@@ -243,7 +296,7 @@ function slikaj(id){
   const l=sez(id), v=$('vid');
   if(!tok||!v.videoWidth){ brezSlike(id); return; }
   // Shranimo natanko to, kar je vidno na zaslonu
-  const r=v.getBoundingClientRect(), k=Math.max(r.width/v.videoWidth,r.height/v.videoHeight), w=r.width/k, h=r.height/k;
+  const r=v.parentNode.getBoundingClientRect(), k=Math.max(r.width/v.videoWidth,r.height/v.videoHeight)*kz, w=r.width/k, h=r.height/k;
   const x=dodaj(l,v,(v.videoWidth-w)/2,(v.videoHeight-h)/2,w,h);
   const b=$('blisk'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
   koncajDodaj(x); shranjeno(x);
@@ -265,8 +318,109 @@ $('dl').addEventListener('click',e=>{ if(e.target===$('dl')){ const r=$('dl').ge
 const mini=(x)=>x.photo?`<div class="th"><img alt="" data-id="${x.id}" data-t="1" src="${x.mini||slika(x,1)}"></div>`:'';
 const opis=x=>x.next?cap(kdaj(x.next))+(x.rep?', '+pon(x.rep):''):x.due?T('Čaka nate','Waiting for you'):T('Brez opomnika','No reminder');
 
+// Skupno: slika s povečavo, brisanje, selitev na drug seznam
+const velika=x=>x.photo?`<button class="velb" id="vl" aria-label="${T('Povečaj sliko','Zoom photo')}"><img class="vel" alt="" data-id="${x.id}" src="${slika(x)}"><span>${I('lupa',24)}</span></button>`:'';
+const izbSez=l=>`<label class="lb">${T('Seznam','List')}</label><div class="op">${D.lists.map(q=>`<button data-l="${q.id}" class="${q.id===l.id?'on':''}">${esc(q.name)}</button>`).join('')}</div>`;
+function preseli(x,id){
+  const a=sez(x.list), b=sez(id); if(a===b) return; x.list=id; cur=id;
+  if(b.t==='gar'){ Object.assign(x,{done:false,doneAt:0,due:false,next:0,rep:0}); if(!x.buy) x.buy=new Date(x.created).setHours(12,0,0,0); }
+  else if(a.t==='gar'||b.t==='pos'&&!x.next&&!x.done) Object.assign(x,{due:false,next:prvi(b),rep:b.rem?b.rep:0});
+}
+function skupno(x,pob){
+  const d=$('dl'); if($('vl')) $('vl').onclick=()=>povecaj(slika(x));
+  d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ pob(); obZaprtju=null; preseli(x,b.dataset.l); shrani(); podrobno(x); narisi(); });
+  if($('iz')) $('iz').onclick=()=>{ zapri(); const st=D.items; D.items=D.items.filter(y=>y.id!==x.id); shrani(); narisi(); obvesti(T('Izbrisano','Deleted'),()=>{ D.items=st; shrani(); narisi(); }); };
+}
+function odpriOpomnik(x){ const t=sez(x.list).t; if(t==='gar'){ x.due=false; shrani(); garancija(x); } else if(t==='pos') posojeno(x); else casi(x); }
+const glava=(l,x)=>`<div class="sv"><span class="ic">${I('ok',24,3)}</span><b>${T('Shranjeno v ','Saved to ')}${esc(l.name)}</b><button id="rz">${T('Razveljavi','Undo')}</button></div>`;
+const razvelj=x=>{ $('rz').onclick=()=>{ obZaprtju=null; D.items=D.items.filter(y=>y.id!==x.id); shrani(); zapri(); narisi(); }; };
+
+// ─── Garancije in dokumenti ───
+function rokOpomnika(x,l){ // mesec in teden pred iztekom, kar je še pred nami
+  const p=[30,7].map(n=>ob(-n,l.at,x.exp)).filter(t=>t>Date.now()); return p;
+}
+function garancija(x,nov){
+  const l=sez(x.list); let datum=false, on=x.next>0, sam=false;
+  const vpis=()=>{ const i=$('im'), o=$('op'); if(i) x.name=i.value.trim(); if(o) x.note=o.value.trim(); };
+  const nast=()=>{ const p=on&&x.exp?rokOpomnika(x,l):[]; if(!p.length) on=false; x.due=false; x.next=p[0]||0; x.rep=p.length>1?23:0; };
+  const pob=()=>{ if(!stv(x.id)) return; vpis(); shrani(); if(zaslon==='sez') narisi(); };
+  const let_=()=>datum?0:[1,2,3,5].find(n=>x.exp&&pd(plusLet(x.buy,n))===pd(x.exp))||0;
+  const r=()=>{
+    const s=$('dl').open?$('dl').scrollTop:0, n=let_(), p=x.exp?rokOpomnika(x,l):[], dd=datum||!!x.exp&&!n; obZaprtju=null;
+    okno(`${nov?glava(l,x):velika(x)}<div class="${nov?'sr':''}">${nov?mini(x):''}<input class="pl" id="im" maxlength="200" placeholder="${T('Kaj je to? (za iskanje)','What is it? (for search)')}" enterkeyhint="done" value="${esc(x.name)}"></div>
+    ${nov?'':`<p style="margin:12px 2px 0;font-weight:700;color:${potek(x)||x.exp&&dniMed(x.exp)<=30?'var(--red)':'var(--c)'}" id="vj">${cap(velja(x.exp))}</p>`}
+    <label class="lb" for="kd">${dd?T('Kupljeno ali izdano','Bought or issued'):T('Kupljeno','Bought')}</label><input type="date" class="pl" id="kd" value="${pd(x.buy||x.created)}">
+    <label class="lb">${T('Velja','Valid for')}</label><div class="op p">${[1,2,3,5].map(q=>`<button data-y="${q}" class="${n===q?'on':''}">${leta(q)}</button>`).join('')}<button data-y="0" class="${dd?'on':''}">${T('Datum','Date')}</button></div>
+    ${dd?`<label class="lb" for="ed">${T('Poteče','Expires')}</label><input type="date" class="pl" id="ed" value="${x.exp?pd(x.exp):''}">`:x.exp?`<p class="pom" style="text-align:left;margin-left:2px">${T('Do ','Until ')}${dan(x.exp)}</p>`:''}
+    <div style="margin:14px -14px 0">${stik('og',on,T('Opomni pred iztekom','Remind before it expires'),on&&p.length?p.map(dan).join(T(' in ',' and ')):p.length?T('Mesec in teden prej','A month and a week before'):x.exp&&!potek(x)?T('Do izteka je manj kot teden','Less than a week left'):T('Najprej izberi datum','Choose a date first'))}</div>
+    ${nov?`<button class="gm b" id="zz">${T('Shrani','Save')}</button>`:`${x.photo?`<button class="gm b" id="pf">${I('shr',22)}${T('Pošlji kot PDF','Send as PDF')}</button>`:''}
+    <label class="lb" for="op">${T('Opomba','Note')}</label><textarea class="pl" id="op" maxlength="4000" rows="2" placeholder="${T('Trgovina, serijska številka …','Shop, serial number …')}">${esc(x.note)}</textarea>${izbSez(l)}<button class="gm p" id="zz">${T('Zapri','Close')}</button><button class="gm r" id="iz">${T('Izbriši','Delete')}</button>`}`,'c'+l.c,pob);
+    $('dl').scrollTop=s; if(nov) razvelj(x); skupno(x,pob); $('zz').onclick=zapri; $('im').onkeydown=e=>{ if(e.key==='Enter') $('im').blur(); };
+    $('kd').onchange=()=>{ const v=vDan($('kd').value); if(!v) return; vpis(); const q=let_(); x.buy=v; if(q) x.exp=plusLet(v,q); nast(); shrani(); r(); };
+    $('dl').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{ vpis(); const q=+b.dataset.y; datum=!q; if(q) x.exp=plusLet(x.buy||x.created,q); else if(!sam) on=true; nast(); if(!q&&!sam) on=x.next>0; shrani(); r(); });
+    if($('ed')) $('ed').onchange=()=>{ const v=vDan($('ed').value); vpis(); datum=true; x.exp=v; if(!sam) on=true; nast(); shrani(); r(); if(on) nat('notif'); };
+    $('og').onclick=()=>{ vpis(); sam=true; on=!on; nast(); shrani(); r(); if(on) nat('notif'); };
+    if($('pf')) $('pf').onclick=()=>{ vpis(); shrani(); pdf(x); };
+  };
+  r();
+}
+
+// ─── Posojeno ───
+function posojeno(x,nov){
+  const l=sez(x.list); let datum=false;
+  const vpis=()=>{ const i=$('im'), k=$('ko'), o=$('op'); if(i) x.name=i.value.trim(); if(k) x.who=k.value.trim(); if(o) x.note=o.value.trim(); };
+  const pob=()=>{ if(!stv(x.id)) return; vpis(); shrani(); if(zaslon==='sez') narisi(); };
+  const cez=[[7,T('Čez 1 teden','In 1 week')],[14,T('Čez 2 tedna','In 2 weeks')],[30,T('Čez 1 mesec','In 1 month')]];
+  const r=()=>{
+    const s=$('dl').open?$('dl').scrollTop:0, n=x.next&&!x.due&&!datum?dniMed(x.next):0, zn=cez.some(c=>c[0]===n); obZaprtju=null;
+    okno(`${nov?glava(l,x):velika(x)}<div class="${nov?'sr':''}">${nov?mini(x):''}<input class="pl" id="im" maxlength="200" placeholder="${T('Kaj?','What?')}" value="${esc(x.name)}"></div>
+    <label class="lb" for="ko">${T('Komu','To whom')}</label><input class="pl" id="ko" maxlength="80" autocomplete="off" enterkeyhint="done" value="${esc(x.who)}">
+    ${x.done?'':`<label class="lb">${x.due?T('Rok je mimo. Opomni me spet','Overdue. Remind me again'):T('Vrne','Due back')}</label><div class="op">${cez.map(c=>`<button data-d="${c[0]}" class="${c[0]===n?'on':''}">${c[1]}</button>`).join('')}<button data-d="0" class="${datum||x.next&&!x.due&&!zn?'on':''}">${T('Datum','Date')}</button></div>
+    ${datum||x.next&&!x.due&&!zn?`<input type="date" class="pl" id="rd" style="margin-top:9px" aria-label="${T('Datum','Date')}" value="${x.next?pd(x.next):''}">`:''}`}
+    ${nov?`<button class="gm b" id="zz">${T('Shrani','Save')}</button>`:`<div class="${x.done?'':'dva'}">${x.done?'':`<button class="gm p" id="ms">${I('msg',22)}${T('Sporočilo','Message')}</button>`}<button class="gm b" id="nr">${I('ok',22,3)}${x.done?T('Spet posojeno','Lent out again'):T('Vrnjeno','Returned')}</button></div>
+    <label class="lb" for="op">${T('Opomba','Note')}</label><textarea class="pl" id="op" maxlength="4000" rows="2">${esc(x.note)}</textarea>${izbSez(l)}<button class="gm p" id="zz">${T('Zapri','Close')}</button><button class="gm r" id="iz">${T('Izbriši','Delete')}</button>`}`,'c'+l.c,pob);
+    $('dl').scrollTop=s; if(nov) razvelj(x); skupno(x,pob); $('zz').onclick=zapri; for(const k of ['im','ko']) $(k).onkeydown=e=>{ if(e.key==='Enter') $(k).blur(); };
+    const cas=t=>{ if(t<=Date.now()) t=ob(1,l.at); Object.assign(x,{next:t,due:false,rep:l.rep}); shrani(); nat('notif'); r(); };
+    $('dl').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ vpis(); const q=+b.dataset.d; datum=!q; if(q) cas(ob(q,l.at)); else r(); });
+    if($('rd')) $('rd').onchange=()=>{ const v=vDan($('rd').value); if(!v) return; vpis(); datum=true; cas(ob(0,l.at,v)); };
+    if($('nr')) $('nr').onclick=()=>{ zapri(); kljukica(x); };
+    if($('ms')) $('ms').onclick=()=>{ vpis(); shrani(); const k=x.name||T('posojeno stvar','the item I lent you'); nat('share',{text:x.name?T('Živjo! Ali lahko prosim dobim nazaj tole: '+k+'? Hvala!','Hi! Could I please get this back: '+k+'? Thanks!'):T('Živjo! Ali lahko prosim dobim nazaj posojeno stvar? Hvala!','Hi! Could I please get back the item I lent you? Thanks!'),b:''}); };
+  };
+  r();
+}
+
+// ─── Povečava shranjene slike ───
+function povecaj(src){
+  const z=$('zm'); z.innerHTML=`<img alt="" src="${src}" draggable="false"><button aria-label="${T('Zapri','Close')}">${I('xx',26)}</button>`; const m=z.firstChild, t=new Map(); let k=1,x=0,y=0,p=null,tap=0,prem=0;
+  const nas=()=>{ const w=innerWidth,h=innerHeight; k=Math.max(1,Math.min(10,k)); x=Math.min(0,Math.max(w-w*k,x)); y=Math.min(0,Math.max(h-h*k,y)); m.style.transform=`translate(${x}px,${y}px) scale(${k})`; };
+  const okoli=(f,cx,cy)=>{ const n=Math.max(1,Math.min(10,k*f)); x=cx-(cx-x)*n/k; y=cy-(cy-y)*n/k; k=n; };
+  const mera=()=>{ const a=[...t.values()], c={x:a.reduce((s,q)=>s+q.x,0)/a.length,y:a.reduce((s,q)=>s+q.y,0)/a.length,d:0}; if(a.length>1) c.d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); return c; };
+  z.onpointerdown=e=>{ if(e.target.closest('button')) return; if(!t.size) prem=0; t.set(e.pointerId,{x:e.clientX,y:e.clientY}); p=mera(); if(t.size>1) prem=99; };
+  z.onpointermove=e=>{ if(!t.has(e.pointerId)) return; t.set(e.pointerId,{x:e.clientX,y:e.clientY}); const n=mera(); prem+=Math.abs(n.x-p.x)+Math.abs(n.y-p.y); if(p.d&&n.d) okoli(n.d/p.d,p.x,p.y); x+=n.x-p.x; y+=n.y-p.y; p=n; nas(); };
+  z.onpointerup=z.onpointercancel=e=>{ if(!t.delete(e.pointerId)) return; if(t.size){ p=mera(); return; } if(e.type==='pointerup'&&prem<12){ if(e.timeStamp-tap<350){ if(k>1.05){ k=1;x=y=0; } else okoli(3,e.clientX,e.clientY); nas(); tap=0; } else tap=e.timeStamp; } };
+  z.oncancel=e=>{ e.preventDefault(); z.close(); }; z.lastChild.onclick=()=>z.close(); z.onclose=()=>{ z.innerHTML=''; }; z.showModal();
+}
+
+// ─── Račun kot PDF: stran A4 z imenom, datumoma in sliko ───
+async function pdf(x){
+  try{
+    const m=await new Promise((k,n)=>{ const i=new Image(); i.onload=()=>k(i); i.onerror=n; i.src=slika(x); });
+    const c=document.createElement('canvas'); c.width=1654; c.height=2339; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,1654,2339); g.fillStyle='#18211f';
+    let n=x.name||T('Račun','Receipt'); g.font='bold 58px sans-serif'; if(g.measureText(n).width>1454){ while(n&&g.measureText(n+'…').width>1454) n=n.slice(0,-1); n+='…'; } g.fillText(n,100,140);
+    g.font='36px sans-serif'; g.fillStyle='#4c5a56'; g.fillText([x.buy?T('Kupljeno ','Bought ')+dan(x.buy):'',x.exp?T('velja do ','valid until ')+dan(x.exp):''].filter(Boolean).join(' · '),100,205);
+    const f=Math.min(1454/m.naturalWidth,2000/m.naturalHeight), w=m.naturalWidth*f, h=m.naturalHeight*f; g.imageSmoothingQuality='high'; g.drawImage(m,(1654-w)/2,250,w,h);
+    nat('share',{text:x.name||'',b:btoa(vPdf(atob(c.toDataURL('image/jpeg',.88).split(',')[1]),1654,2339)),pdf:true});
+  }catch(e){ obvesti(T('PDF ni uspel','Could not create the PDF')); }
+}
+function vPdf(j,w,h){
+  const v='q 595 0 0 842 0 0 cm /S Do Q', o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</S 4 0 R>>>>/Contents 5 0 R>>',`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n${j}\nendstream`,`<</Length ${v.length}>>\nstream\n${v}\nendstream`];
+  let s='%PDF-1.4\n'; const z=o.map((q,i)=>{ const p=s.length; s+=(i+1)+' 0 obj\n'+q+'\nendobj\n'; return p; }), x=s.length;
+  return s+'xref\n0 6\n0000000000 65535 f \n'+z.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+}
+
 function shranjeno(x){
-  const l=sez(x.list), d=okno(`<div class="sv"><span class="ic">${I('ok',24,3)}</span><b>${T('Shranjeno v ','Saved to ')}${esc(l.name)}</b><button id="rz">${T('Razveljavi','Undo')}</button></div>
+  const l=sez(x.list); if(l.t==='gar') return garancija(x,true); if(l.t==='pos') return posojeno(x,true);
+  const d=okno(`<div class="sv"><span class="ic">${I('ok',24,3)}</span><b>${T('Shranjeno v ','Saved to ')}${esc(l.name)}</b><button id="rz">${T('Razveljavi','Undo')}</button></div>
   <div class="sr">${mini(x)}<input class="pl" id="im" maxlength="200" placeholder="${T('Ime (neobvezno)','Name (optional)')}" enterkeyhint="done" value="${esc(x.name)}"></div>
   <button class="iz" id="ca">${I('clk',22)}<span>${esc(opis(x))}</span>${I('dn',22)}</button><button class="gm" id="na">${I('cam',22)}${T('Slikaj naslednje','Next photo')}</button><p class="pom">${T('Okno se zapre samo.','This closes by itself.')}</p>`,'c'+l.c);
   dlT=setTimeout(zapri,6000);
@@ -285,17 +439,16 @@ function brezSlike(){
   $('im').focus();
 }
 function podrobno(x){
-  if(!x) return; const l=sez(x.list);
-  const d=okno(`${x.photo?`<img class="vel" alt="" data-id="${x.id}" src="${slika(x)}">`:''}<input class="pl" id="im" maxlength="200" placeholder="${T('Ime','Name')}" value="${esc(x.name)}">
+  if(!x) return; const l=sez(x.list); if(l.t==='gar') return garancija(x); if(l.t==='pos') return posojeno(x);
+  const d=okno(`${velika(x)}<input class="pl" id="im" maxlength="200" placeholder="${T('Ime','Name')}" value="${esc(x.name)}">
   ${x.done?'':`<label class="lb">${T('Opomni me','Remind me')}</label><button class="iz" id="ca">${I('clk',22)}<span>${esc(opis(x))}</span>${I('dn',22)}</button>`}
   <label class="lb" for="op">${T('Opomba','Note')}</label><textarea class="pl" id="op" maxlength="4000" rows="3">${esc(x.note)}</textarea>
-  <label class="lb">${T('Seznam','List')}</label><div class="op">${D.lists.map(q=>`<button data-l="${q.id}" class="${q.id===l.id?'on':''}">${esc(q.name)}</button>`).join('')}</div>
+  ${izbSez(l)}
   <button class="gm b" id="nr">${I('ok',24,3)}${x.done?T('Spet na seznam','Back on the list'):T('Narejeno','Done')}</button><button class="gm p" id="zz">${T('Zapri','Close')}</button><button class="gm r" id="iz">${T('Izbriši','Delete')}</button>`,'c'+l.c);
   const pob=()=>{ const i=$('im'), o=$('op'); if(i&&o&&stv(x.id)){ x.name=i.value.trim(); x.note=o.value.trim(); shrani(); narisi(); } }; obZaprtju=pob;
   $('zz').onclick=zapri; if(!x.done) $('ca').onclick=()=>casi(x);
   $('nr').onclick=()=>{ zapri(); kljukica(x); };
-  d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ x.list=b.dataset.l; cur=x.list; pob(); obZaprtju=null; podrobno(x); narisi(); });
-  $('iz').onclick=()=>{ zapri(); const st=D.items; D.items=D.items.filter(y=>y.id!==x.id); shrani(); narisi(); obvesti(T('Izbrisano','Deleted'),()=>{ D.items=st; shrani(); narisi(); }); };
+  skupno(x,pob);
 }
 const PON=[0,1,3,7,-1];
 function casi(x){
@@ -306,7 +459,7 @@ function casi(x){
   hitro.push([T('Jutri ','Tomorrow ')+ura(l.at),ob(1,l.at)],[T('Čez 1 teden','In 1 week'),ob(7,l.at)]); if(hitro.length%2===0) hitro.push([T('Čez 3 dni','In 3 days'),ob(3,l.at)]); hitro.push([T('Brez opomnika','No reminder'),0]);
   if(x.due&&!next) next=hitro[0][1];
   const r=()=>{
-    const pd=t=>{ const d=new Date(t); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }, pu=t=>{ const d=new Date(t); return pad(d.getHours())+':'+pad(d.getMinutes()); };
+    const pu=t=>{ const d=new Date(t); return pad(d.getHours())+':'+pad(d.getMinutes()); };
     const d=okno(`<div class="sr" style="margin-top:0">${mini(x)}<div style="min-width:0"><b style="font-size:19px;display:block">${esc(x.name||l.name)}</b><span style="color:var(--mut)">${T('Kdaj naj te spomnim?','When should I remind you?')}</span></div></div>
     <div class="op">${hitro.map((h,i)=>`<button data-h="${i}" class="${h[1]===next?'on':''}">${h[0]}</button>`).join('')}</div>
     <div style="display:flex;gap:9px"><div style="flex:1;min-width:0"><label class="lb" for="ut">${T('Ob uri','Time')}</label><input type="time" class="pl" id="ut" value="${next?pu(next):''}"></div><div style="flex:1.25;min-width:0"><label class="lb" for="dt">${T('Datum','Date')}</label><input type="date" class="pl" id="dt" value="${next?pd(next):''}"></div></div>
@@ -335,7 +488,7 @@ function zapriOb(){ const p=document.createElement('p'); p.className='pom'; p.st
 const stik=(id,on,b,s)=>`<button class="vr" id="${id}" role="switch" aria-checked="${!!on}"><div><b>${b}</b><small>${s}</small></div><i class="sti"></i></button>`;
 function rNas(){
   const s=D.set, e=$('nas'), sc=e.querySelector('.tel'), top=sc?sc.scrollTop:0;
-  const ol=l=>!l.rem?T('Brez opomnika','No reminder'):cap(l.rep?pon(l.rep):T('enkrat','once'))+(l.rep<0?'':T(' ob ',' at ')+ura(l.at));
+  const ol=l=>l.t==='gar'?T('Garancije in dokumenti','Warranties and documents'):!l.rem?T('Brez opomnika','No reminder'):cap(l.rep?pon(l.rep):T('enkrat','once'))+(l.rep<0?'':T(' ob ',' at ')+ura(l.at));
   e.innerHTML=`<div class="gl" style="padding-left:6px"><button id="nz" aria-label="${T('Nazaj','Back')}">${I('back')}</button><h1>${T('Nastavitve','Settings')}</h1></div><div class="tel" style="padding-bottom:30px">
   ${info.notif?'':`<button class="oz" id="on">${T('Obvestila so izklopljena','Notifications are off')}<small>${T('Brez njih te ne morem opomniti. Dotakni se tukaj in jih vklopi.','I cannot remind you without them. Tap here to turn them on.')}</small></button>`}
   <h3 style="margin-top:6px">${T('Seznami','Lists')}</h3>${D.lists.map(l=>`<button class="vr" data-l="${l.id}">${ikona(l,22)}<div><b>${esc(l.name)}</b><small>${ol(l)}</small></div>${I('pen',20)}</button>`).join('')}<button class="crt" id="nl">${I('plus',20)}${T('Nov seznam','New list')}</button>
@@ -350,7 +503,7 @@ function rNas(){
   <p class="pom">${T('Slike in seznami so samo na tem telefonu.','Photos and lists stay on this phone only.')}<br>${T('NePozabi','Badger Me')} ${esc(window.NPN?NPN.v:'')}</p></div>`;
   e.querySelector('.tel').scrollTop=top;
   $('nz').onclick=()=>pojdi('kam'); if(!info.notif) $('on').onclick=()=>nat('notifset'); if(!info.bat) $('bt').onclick=()=>nat('bat'); $('pr').onclick=()=>{ nat('notif'); nat('test'); obvesti(T('Zakleni telefon in počakaj 10 sekund','Lock the phone and wait 10 seconds')); }; if($('jz')) $('jz').onclick=()=>nat('url',{u:DONACIJE});
-  e.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>uredi(sez(b.dataset.l))); $('nl').onclick=()=>uredi(null);
+  e.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>uredi(sez(b.dataset.l))); $('nl').onclick=novSez;
   const sp=()=>{ shrani(); tema(); rNas(); };
   $('ng').onclick=()=>{ s.nag=!s.nag; sp(); }; $('qu').onclick=()=>{ s.quiet=!s.quiet; sp(); };
   if(s.quiet) for(const k of ['qf','qt']) $(k).onchange=()=>{ const m=vMin($(k).value); if(m!=null){ s[k]=m; sp(); } };
@@ -358,23 +511,29 @@ function rNas(){
   $('ex').onclick=()=>nat('export'); $('im2').onclick=()=>vprasaj(T('Obnova zamenja vse sedanje sezname in stvari.','Restoring replaces all current lists and items.'),T('Izberi kopijo','Choose backup'),()=>nat('import'));
 }
 function vprasaj(t,g,fn){ okno(`<p style="font-size:18px;font-weight:600">${t}</p><button class="gm" id="da">${g}</button><button class="gm p" id="zz">${T('Prekliči','Cancel')}</button>`); $('zz').onclick=zapri; $('da').onclick=()=>{ zapri(); fn(); }; }
-function uredi(o){
-  const l=o?Object.assign({},o):{id:nid(),name:'',c:[0,1,2,3,4,5,6,7].find(c=>!D.lists.some(q=>q.c===c))||0,i:'home',rem:true,at:540,first:1,rep:1,snz:1};
+function novSez(){
+  const v=(k,i,c,n,o)=>`<button class="vrs c${c}" data-v="${k}"><span class="ic">${I(i,26)}</span><div><b>${n}</b><small>${o}</small></div></button>`;
+  const d=okno(`<div class="sv"><b>${T('Nov seznam','New list')}</b><button id="zz">${T('Prekliči','Cancel')}</button></div><p style="color:var(--mut);margin-top:4px">${T('Kaj boš shranjeval?','What will you keep on it?')}</p>${v('','list',0,T('Navaden seznam','Plain list'),T('Slika, ime in opomnik','Photo, name and reminder'))}${v('gar','sht',4,T('Garancije','Warranties'),T('Računi, osebna, registracija','Receipts, ID card, car registration'))}${v('pos','roke',3,T('Posojeno','Lent out'),T('Kaj si posodil in komu','What you lent and to whom'))}`);
+  $('zz').onclick=zapri; d.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>uredi(null,b.dataset.v));
+}
+function uredi(o,vr){
+  const pred={gar:{name:T('Garancije','Warranties'),c:4,i:'sht',rem:false,at:540,first:1,rep:0,snz:7,t:'gar'},pos:{name:T('Posojeno','Lent out'),c:3,i:'roke',rem:true,at:1020,first:14,rep:3,snz:3,t:'pos'}}[vr];
+  const l=o?Object.assign({},o):pred?Object.assign({id:nid()},pred):{t:'',id:nid(),name:'',c:[0,1,2,3,4,5,6,7].find(c=>!D.lists.some(q=>q.c===c))||0,i:'home',rem:true,at:540,first:1,rep:1,snz:1};
   const r=()=>{
     const d=$('dl'), s=d.open?d.scrollTop:0;
     okno(`<div class="sv"><span class="ic">${I(l.i,22)}</span><b>${o?T('Uredi seznam','Edit list'):T('Nov seznam','New list')}</b></div><input class="pl" id="im" maxlength="40" style="margin-top:14px" placeholder="${T('Ime seznama','List name')}" value="${esc(l.name)}">
     <label class="lb">${T('Ikona in barva','Icon and colour')}</label><div class="op k">${LIK.map(k=>`<button data-i="${k}" class="${k===l.i?'on':''}" aria-label="${k}">${I(k,22)}</button>`).join('')}</div><div class="op k b" style="margin-top:9px">${[0,1,2,3,4,5,6,7].map(c=>`<button data-c="${c}" class="c${c}" aria-label="${T('Barva','Colour')} ${c+1}">${c===l.c?I('ok',22,3):''}</button>`).join('')}</div>
-    <div style="margin:16px -14px 0">${stik('rm',l.rem,T('Privzeti opomnik','Default reminder'),T('Za vsako novo stvar na seznamu','For every new item on this list'))}</div>
+    ${l.t==='gar'?`<p class="pom" style="text-align:left">${T('Pri vsakem računu izbereš, do kdaj velja. Opomnik vklopiš samo, če ga želiš.','For each receipt you choose how long it is valid. Turn a reminder on only if you want one.')}</p>`:`<div style="margin:16px -14px 0">${stik('rm',l.rem,T('Privzeti opomnik','Default reminder'),T('Za vsako novo stvar na seznamu','For every new item on this list'))}</div>
     ${l.rem?`<label class="lb" style="margin-top:4px" for="at">${T('Ob uri','At')}</label><input type="time" class="pl" id="at" value="${uraP(l.at)}">
     <label class="lb">${T('Prvič','First time')}</label><div class="op t">${[[0,T('Danes','Today')],[1,T('Jutri','Tomorrow')],[3,T('Čez 3 dni','In 3 days')],[7,T('Čez 7 dni','In 7 days')],[14,T('Čez 14 dni','In 14 days')],[30,T('Čez 30 dni','In 30 days')]].map(p=>`<button data-f="${p[0]}" class="${p[0]===l.first?'on':''}">${p[1]}</button>`).join('')}</div>
     <label class="lb">${T('Dokler ne potrdim, ponovi','Repeat until done')}</label><div class="op t">${[0,1,3,7,14,-1].map(p=>`<button data-p="${p}" class="${p===l.rep?'on':''}">${cap(p?pon(p):T('nikoli','never'))}</button>`).join('')}</div>`:''}
-    <label class="lb">${T('Gumb Odloži prestavi za','Snooze button postpones by')}</label><div class="op t">${[-1,-3,1,2,3,7].map(p=>`<button data-s="${p}" class="${p===l.snz?'on':''}">${dni(p)}</button>`).join('')}</div>
+    <label class="lb">${T('Gumb Odloži prestavi za','Snooze button postpones by')}</label><div class="op t">${[-1,-3,1,2,3,7].map(p=>`<button data-s="${p}" class="${p===l.snz?'on':''}">${dni(p)}</button>`).join('')}</div>`}
     <button class="gm b" id="sh">${T('Shrani','Save')}</button><button class="gm p" id="zz">${T('Prekliči','Cancel')}</button>${o&&D.lists.length>1?`<button class="gm r" id="iz">${T('Izbriši seznam','Delete list')}</button>`:''}`,'c'+l.c);
     d.scrollTop=s; const vz=()=>{ l.name=$('im').value; }; const kl=(a,k,f)=>d.querySelectorAll('[data-'+a+']').forEach(b=>b.onclick=()=>{ vz(); l[k]=f(b.dataset[a]); r(); });
     kl('i','i',String); kl('c','c',Number); kl('f','first',Number); kl('p','rep',Number); kl('s','snz',Number);
-    $('rm').onclick=()=>{ vz(); l.rem=!l.rem; r(); }; if(l.rem) $('at').onchange=()=>{ const m=vMin($('at').value); if(m!=null) l.at=m; };
+    if($('rm')) $('rm').onclick=()=>{ vz(); l.rem=!l.rem; r(); }; if($('at')) $('at').onchange=()=>{ const m=vMin($('at').value); if(m!=null) l.at=m; };
     $('zz').onclick=zapri;
-    $('sh').onclick=()=>{ vz(); l.name=l.name.trim(); if(!l.name){ $('im').focus(); return; } if(o) Object.assign(o,l); else D.lists.push(l); shrani(); zapri(); narisi(); };
+    $('sh').onclick=()=>{ vz(); l.name=l.name.trim(); if(!l.name){ $('im').focus(); return; } if(o) Object.assign(o,l); else { D.lists.push(l); if(l.t) cur=l.id; } shrani(); zapri(); narisi(); if(!o) obvesti(T('Seznam je dodan. Najdeš ga na kameri.','List added. You will find it on the camera screen.')); };
     if($('iz')) $('iz').onclick=()=>{ const n=D.items.filter(x=>x.list===o.id).length; vprasaj(T('Izbrišem seznam »'+esc(o.name)+'«'+(n?' in vse na njem ('+n+')':'')+'?','Delete the list “'+esc(o.name)+'”'+(n?' and everything on it ('+n+')':'')+'?'),T('Izbriši','Delete'),()=>{ D.lists=D.lists.filter(q=>q!==o); D.items=D.items.filter(x=>x.list!==o.id); if(cur===o.id) cur=D.lists[0].id; shrani(); narisi(); }); };
   };
   r();
@@ -396,7 +555,7 @@ async function poslji(l){
   }catch(e){ b=''; }
   nat('share',{text,b});
 }
-window.natBack=function(){ if($('dl').open){ zapri(); return true; } if(zaslon!=='kam'){ pojdi('kam'); return true; } return false; };
+window.natBack=function(){ if($('zm').open){ $('zm').close(); return true; } if($('dl').open){ zapri(); return true; } if(zaslon==='sez'&&(isk||iskOn)){ isk=''; iskOn=false; rSez(); return true; } if(zaslon!=='kam'){ pojdi('kam'); return true; } return false; };
 nat('sync');
 </script>
 </body>
