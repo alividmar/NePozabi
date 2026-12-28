@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src blob: mediastream:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NePozabi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f5f7f6;--card:#fff;--soft:#e4eae7;--line:#cfd8d5;--text:#18211f;--mut:#4c5a56;--ink:#18211f;--onink:#fff;--red:#b3261e;--sheet:#fff;color-scheme:light}
+:root[data-t=dark]{--bg:#111816;--card:#1d2624;--soft:#2a3532;--line:#43514d;--text:#eef3f1;--mut:#a9b7b2;--ink:#eef3f1;--onink:#111816;--red:#ff9d92;--sheet:#1a2321;color-scheme:dark}
+html,body{height:100%}
+body{font-family:Roboto,system-ui,sans-serif;font-size:16px;line-height:1.35;background:var(--bg);color:var(--text);overflow:hidden;user-select:none;-webkit-user-select:none}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+input,textarea{user-select:text;-webkit-user-select:text}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--c,#1f7a54);outline-offset:2px}
+svg{display:block;flex:none}[hidden]{display:none!important}
+.c0{--c:#1f7a54}.c1{--c:#b25600}.c2{--c:#4a4fb8}.c3{--c:#b3305c}.c4{--c:#0b6e8f}.c5{--c:#5f6b2a}.c6{--c:#7a3fa0}.c7{--c:#4d5b66}
+.zas{position:fixed;inset:0;display:flex;flex-direction:column}
+.ic{display:grid;place-items:center;border-radius:26%;background:var(--c);color:#fff;flex:none}
+/* kamera */
+#kam{background:#111816;color:#fff}
+.vid{flex:1;min-height:0;position:relative;overflow:hidden;background:#1d2624}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .top{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:10px}.top button{width:50px;height:50px;border-radius:26%;background:rgba(10,16,14,.6);color:#fff;display:grid;place-items:center}.top button:last-child{margin-left:auto}
+.brez{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 34px 20px;text-align:center;color:#d3dcd9}
+.blisk{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.blisk.on{animation:bl .35s}@keyframes bl{0%{opacity:.9}to{opacity:0}}
+.dno{flex:none;padding:14px 0 16px;text-align:center}.dno p{color:#d3dcd9;font-size:15px;margin-bottom:14px}
+.sprz{display:flex;overflow-x:auto;scrollbar-width:none;padding:3px 10px;gap:4px}.sprz::-webkit-scrollbar,.zav::-webkit-scrollbar{display:none}.sprz:before,.sprz:after{content:"";margin:auto}
+.sprz button{width:110px;flex:none;color:#fff}.sprz .ic{width:92px;height:92px;margin:0 auto 8px;transition:transform .1s}.sprz button:active .ic{transform:scale(.93)}
+.sprz b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sprz small{font-size:13px;color:#b9c4c0;display:block;line-height:1.25}
+.vsi{margin:16px 14px 0;width:calc(100% - 28px);height:52px;border-radius:18px;background:rgba(255,255,255,.13);color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:600}
+.st{font-size:13px;background:#fff;color:#18211f;border-radius:9px;padding:1px 8px;font-weight:700}
+/* seznam */
+.gl{display:flex;align-items:center;gap:4px;padding:12px 10px 6px 18px;flex:none}.gl h1{font-size:27px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gl button{width:48px;height:48px;display:grid;place-items:center;border-radius:14px}
+.zav{display:flex;gap:8px;padding:6px 16px 12px;overflow-x:auto;scrollbar-width:none;flex:none}.zav button{display:flex;align-items:center;gap:7px;height:46px;padding:0 13px;border-radius:15px;background:var(--soft);font-weight:600;font-size:15px;white-space:nowrap;flex:none}.zav .on{background:var(--c);color:#fff}
+.tel{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 120px}
+.mreza{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+.kos{position:relative;min-width:0}.kos .sl{display:block;width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--soft);color:var(--mut)}.sl img{width:100%;height:100%;object-fit:cover;display:block}.sl .nap{height:100%;display:flex;align-items:center;justify-content:center;padding:14px;font-size:19px;font-weight:600;color:var(--text);text-align:center;overflow:hidden;overflow-wrap:anywhere}
+.kos b{display:block;margin-top:8px;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kos b[hidden]+small{margin-top:8px}.kos small{font-size:14px;color:var(--mut);display:block}.kos small.caka{color:var(--red);font-weight:700}
+.klj{position:absolute;right:6px;top:6px;width:52px;height:52px;display:grid;place-items:center}.klj i{width:42px;height:42px;border-radius:26%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.35);display:grid;place-items:center;color:transparent}.nar .klj i{background:var(--c);color:#fff}
+.nar .sl{opacity:.45;filter:grayscale(1)}.nar b{text-decoration:line-through;color:var(--mut)}
+.raz{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px;font-weight:700;color:var(--mut)}.raz button{height:44px;padding:0 4px;font-weight:600;color:var(--mut);text-decoration:underline}
+.praz{text-align:center;color:var(--mut);padding:70px 24px}.praz .ic{width:84px;height:84px;margin:0 auto 18px}
+.plk{position:absolute;bottom:22px;left:50%;margin-left:-39px;width:78px;height:78px;border-radius:26%;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+/* nastavitve */
+.nas h3{font-size:15px;color:var(--mut);margin:22px 0 8px}.vr{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:8px;min-height:62px}.vr .ic{width:42px;height:42px}.vr div{flex:1;min-width:0}.vr b{display:block}.vr small{font-size:13.500px;color:var(--mut);display:block}
+.sti{width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;transition:background .15s}.sti:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}[aria-checked=true] .sti{background:#1f7a54}[aria-checked=true] .sti:after{left:24px}
+.crt{width:100%;min-height:52px;border-radius:18px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+.seg{display:flex;background:var(--soft);border-radius:18px;padding:4px;gap:4px}.seg button{flex:1;min-height:46px;border-radius:14px;font-weight:600;color:var(--mut)}.seg .on{background:var(--ink);color:var(--onink)}
+.oz{background:#fde5cb;color:#5c2d00;border-radius:18px;padding:14px;margin-bottom:10px;width:100%;text-align:left;font-weight:600}.oz small{display:block;font-weight:400;margin-top:2px}
+.ure{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px;margin-bottom:8px}.ure input{height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 6px;flex:1;min-width:0;font-size:15px}.ure input::-webkit-calendar-picker-indicator{margin:0;width:16px}
+/* spodnje okno */
+dialog{border:0;color:var(--text);background:var(--sheet);width:100%;max-width:560px;max-height:92%;margin:auto auto 0;border-radius:28px 28px 0 0;padding:20px 18px calc(18px);overflow-y:auto}
+dialog::backdrop{background:rgba(5,10,8,.55)}
+.sv{display:flex;align-items:center;gap:12px;font-size:18px}.sv .ic{width:40px;height:40px}.sv b{flex:1;min-width:0}.sv button{min-height:44px;padding:0 6px;color:var(--mut);text-decoration:underline;font-size:15px}
+.sr{display:flex;gap:13px;align-items:center;margin:16px 0}.th{width:68px;height:68px;border-radius:16px;overflow:hidden;flex:none;background:var(--soft)}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{width:100%;height:56px;border-radius:16px;background:var(--soft);border:2px solid transparent;padding:0 15px;font-size:18px;font-weight:600}textarea.pl{height:auto;min-height:84px;padding:12px 15px;font-size:16px;font-weight:400;resize:none}
+.lb{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:16px 0 7px}
+.iz{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:2px solid var(--line);border-radius:16px;padding:6px 14px;text-align:left;font-weight:600;font-size:17px}.iz span{flex:1}
+.gm{width:100%;min-height:56px;border-radius:18px;background:var(--ink);color:var(--onink);display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:700;margin-top:14px}.gm.b{background:var(--c);color:#fff}.gm.p{background:var(--soft);color:var(--text);font-weight:600}.gm.r{background:none;color:var(--red);font-weight:600;margin-top:4px}
+.pom{text-align:center;font-size:14px;color:var(--mut);margin-top:12px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:9px}.op.t{grid-template-columns:repeat(3,1fr)}.op button{min-height:50px;border-radius:15px;background:var(--soft);font-weight:600;padding:4px 6px}.op .on{background:var(--c);color:#fff}
+.op.k{grid-template-columns:repeat(8,1fr)}.op.k button{aspect-ratio:1;min-height:0;padding:0;display:grid;place-items:center;border-radius:26%}.op.b button{background:var(--c);color:#fff}
+.vel{width:100%;max-height:44vh;object-fit:contain;border-radius:20px;background:var(--soft);display:block;margin-bottom:12px}
+.ob{position:fixed;left:16px;right:16px;bottom:24px;max-width:460px;margin:0 auto;background:var(--ink);color:var(--onink);border-radius:18px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:10px;min-height:56px;z-index:9;font-weight:600}.ob span{flex:1}.ob button{min-height:44px;padding:0 12px;text-decoration:underline;color:inherit}
+@media(max-height:640px){.sprz .ic{width:74px;height:74px}.dno p{margin-bottom:8px}.dno{padding:10px 0}.vsi{margin-top:10px;height:46px}}
+@media(orientation:landscape) and (max-height:560px){#kam{flex-direction:row}.dno{width:360px;align-self:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="zas" id="kam"></main>
+<main class="zas" id="sez" hidden></main>
+<main class="zas nas" id="nas" hidden></main>
+<dialog id="dl"></dialog>
+<div class="ob" id="ob" role="status" hidden></div>
+<input type="file" id="gal" accept="image/*" hidden>
+<script>
+'use strict';
+// ─── Pomožno ───
+const $=id=>document.getElementById(id), DAN=864e5;
+const nat=(c,o)=>{ if(window.NePozabiNative) NePozabiNative.call(NPN.t,c,JSON.stringify(o||{})); };
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nid=()=>{ const a=new Uint32Array(3); crypto.getRandomValues(a); return Array.from(a,x=>x.toString(36)).join('').slice(0,16); };
+let D=null, info={notif:true,bat:true}, zaslon='kam', cur='', cakaOdpri=null;
+const slo=()=>D&&D.set.lang?D.set.lang==='sl':/^sl/i.test(navigator.language||'');
+const T=(s,e)=>slo()?s:e;
+const IK={cart:'<path d="M3 4h2.500l2.200 11h10.300l2-8H6.400"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/>',tag:'<path d="M12 3H4v8l9.500 9.500 8-8zM8 7.500v.01"/>',bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',
+home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',car:'<path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M7 16v2.500M17 16v2.500"/>',tool:'<path d="M14.500 6a4 4 0 015-1l-2.500 2.500 1.500 1.500L21 6.500a4 4 0 01-5.500 5L8 19a2 2 0 01-3-3l7.500-7.500z"/>',heart:'<path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/>',book:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',ok:'<path d="M5 13l4.500 4.500L19 7"/>',dn:'<path d="M6 9l6 6 6-6"/>',clk:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',shr:'<path d="M12 15V4M8 7.500L12 4l4 3.500M5 13v7h14v-7"/>',gal:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M15 5l-7 7 7 7"/>'};
+const LIK=['cart','tag','bell','home','car','tool','heart','book'];
+const I=(k,w,s)=>`<svg width="${w||24}" height="${w||24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[k]||IK.bell}</svg>`;
+const ikona=(l,w)=>`<span class="ic c${l.c}">${I(l.i,w)}</span>`;
+const sez=id=>D.lists.find(l=>l.id===id)||D.lists[0];
+const stv=id=>D.items.find(x=>x.id===id);
+const slika=(x,t)=>'/slike/'+x.id+(t?'_t':'')+'.jpg'+(x.pv?'?'+x.pv:'');
+const shrani=()=>nat('save',D);
+
+// ─── Časi ───
+const pad=n=>String(n).padStart(2,'0'), ura=m=>Math.floor(m/60)+':'+pad(m%60), uraP=m=>pad(Math.floor(m/60))+':'+pad(m%60), vMin=s=>{ const p=String(s||'').split(':'); return p.length>1?p[0]*60+ +p[1]:null; };
+function ob(dni,min,od){ const d=new Date(od||Date.now()); d.setDate(d.getDate()+dni); d.setHours(Math.floor(min/60),min%60,0,0); return d.getTime(); }
+function dniMed(t){ const a=new Date(t), b=new Date(); a.setHours(12,0,0,0); b.setHours(12,0,0,0); return Math.round((a-b)/DAN); }
+function kdaj(t){
+  const d=new Date(t), n=dniMed(t), h=d.getHours()+':'+pad(d.getMinutes()), L=slo()?'sl-SI':'en-GB';
+  if(n===0) return T('danes ','today ')+h; if(n===1) return T('jutri ','tomorrow ')+h; if(n===-1) return T('včeraj ','yesterday ')+h;
+  if(n>1&&n<7) return d.toLocaleDateString(L,{weekday:'long'})+' '+h;
+  return d.toLocaleDateString(L,{day:'numeric',month:'numeric',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'})+' '+h;
+}
+function dodano(t){ const n=-dniMed(t); return n<=0?T('dodano danes','added today'):n===1?T('dodano včeraj','added yesterday'):T('dodano pred '+n+(n%100===2?' dnevoma':' dnevi'),'added '+n+' days ago'); }
+const dni=n=>n<0?-n+' h':T(n+(n%100===1?' dan':n%100===2?' dneva':' dni'),n+(n===1?' day':' days'));
+const pon=r=>r===0?T('enkrat','once'):r===-1?T('vsako uro','hourly'):r<0?T('na ','every ')+dni(r):r===1?T('vsak dan','daily'):T('na ','every ')+dni(r);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function prvi(l){ if(!l.rem) return 0; let t=ob(l.first,l.at); if(t<=Date.now()) t=ob(1,l.at); return t; }
+function stanje(x){ if(x.done) return T('narejeno ','done ')+(x.doneAt?kdaj(x.doneAt).replace(/ \S+$/,''):''); return x.due?T('čaka nate','waiting for you'):x.next?kdaj(x.next):dodano(x.created); }
+
+// ─── Podatki ───
+function novi(){
+  const s=/^sl/i.test(navigator.language||'');
+  return {v:1,set:{lang:'',theme:'light',quiet:true,qf:1320,qt:420,nag:true},items:[],lists:[
+    {id:'nakup',name:s?'Nakup':'Shopping',c:0,i:'cart',rem:false,at:1020,first:0,rep:1,snz:1},
+    {id:'bolha',name:s?'Bolha':'To sell',c:1,i:'tag',rem:true,at:1080,first:3,rep:3,snz:3},
+    {id:'opomnik',name:s?'Opomnik':'Reminder',c:2,i:'bell',rem:true,at:540,first:1,rep:1,snz:1}]};
+}
+// Uvožena ali poškodovana datoteka ne sme podreti aplikacije: sprejmemo samo pričakovane vrednosti
+function precisti(d){
+  const n=novi(), idok=/^[a-z0-9]{1,24}$/, st=(v,a,b,p)=>Number.isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):p;
+  const s=Object.assign(n.set,d.set||{});
+  const lists=(d.lists||[]).filter(l=>l&&idok.test(l.id)).map(l=>({id:l.id,name:String(l.name||'?').slice(0,40),c:st(l.c,0,7,0),i:LIK.includes(l.i)?l.i:'bell',rem:!!l.rem,at:st(l.at,0,1439,540),first:st(l.first,0,365,1),rep:st(l.rep,-24,365,1),snz:st(l.snz,-24,365,1)||1}));
+  if(!lists.length) lists.push(...n.lists);
+  const ids=new Set(lists.map(l=>l.id));
+  const items=(d.items||[]).filter(x=>x&&idok.test(x.id)).map(x=>({id:x.id,list:ids.has(x.list)?x.list:lists[0].id,name:String(x.name||'').slice(0,200),note:String(x.note||'').slice(0,4000),photo:!!x.photo,created:+x.created||Date.now(),done:!!x.done,doneAt:+x.doneAt||0,next:+x.next||0,rep:st(x.rep,-24,365,0),due:!!x.due}));
+  return {v:1,set:{lang:s.lang==='sl'||s.lang==='en'?s.lang:'',theme:s.theme==='dark'?'dark':'light',quiet:!!s.quiet,qf:st(s.qf,0,1439,1320),qt:st(s.qt,0,1439,420),nag:!!s.nag},lists,items};
+}
+window.natData=function(d,i){
+  const prvic=!D; info=i||info;
+  if(d) try{
+    // Odprto okno drži isti predmet, zato obstoječe samo osvežimo
+    const n=precisti(JSON.parse(d)), z=(st,nv)=>nv.map(x=>{ const y=(st||[]).find(q=>q.id===x.id); return y?Object.assign(y,x):x; });
+    n.lists=z(D&&D.lists,n.lists); n.items=z(D&&D.items,n.items); D=n;
+  }catch(e){ d=null; }
+  if(!D){ D=novi(); shrani(); }
+  tema(); if(!cur||!D.lists.some(l=>l.id===cur)) cur=D.lists[0].id;
+  if(prvic) pojdi('kam'); else narisi();
+  if(cakaOdpri!=null){ const x=cakaOdpri; cakaOdpri=null; natOpen(x); }
+};
+window.natOpen=function(id){
+  if(!D){ cakaOdpri=id; return; }
+  zapri(); const x=stv(id);
+  if(x){ cur=x.list; pojdi('sez'); casi(x); } else { const c=D.items.find(y=>y.due&&!y.done); if(c) cur=c.list; pojdi('sez'); }
+};
+window.natPhoto=function(id){ const x=stv(id); if(x){ x.pv=Date.now(); if(zaslon==='sez') narisi(); document.querySelectorAll('img[data-id="'+id+'"]').forEach(m=>{ m.src=slika(x,m.dataset.t); }); } };
+function tema(){ document.documentElement.dataset.t=D.set.theme; document.documentElement.lang=slo()?'sl':'en'; nat('bar',{dark:zaslon==='kam'||D.set.theme==='dark'}); }
+
+// ─── Zasloni ───
+function pojdi(z){
+  zaslon=z; for(const k of ['kam','sez','nas']) $(k).hidden=k!==z;
+  tema(); narisi(); if(z==='kam') kamera(); else ustavi();
+}
+function narisi(){ if(zaslon==='kam') rKam(); else if(zaslon==='sez') rSez(); else rNas(); }
+function rKam(){
+  const k=$('kam'); let v=$('vid');
+  if(!v){
+    k.innerHTML='<div class="vid"><video id="vid" autoplay muted playsinline></video><div class="brez" id="brez" hidden></div><div class="blisk" id="blisk"></div><div class="top"><button id="bgal">'+I('gal')+'</button><button id="bpen">'+I('pen')+'</button><button id="bset">'+I('set')+'</button></div></div><div class="dno"><p></p><div class="sprz"></div><button class="vsi"></button></div>';
+    $('bgal').onclick=()=>$('gal').click(); $('bpen').onclick=()=>brezSlike(); $('bset').onclick=()=>pojdi('nas'); k.querySelector('.vsi').onclick=()=>pojdi('sez');
+  }
+  $('bgal').setAttribute('aria-label',T('Slika iz galerije','Photo from gallery')); $('bpen').setAttribute('aria-label',T('Vpiši brez slike','Add without a photo')); $('bset').setAttribute('aria-label',T('Nastavitve','Settings'));
+  k.querySelector('.dno p').textContent=T('Izberi seznam in slika je shranjena','Tap a list to take and save the photo');
+  k.querySelector('.sprz').innerHTML=D.lists.map(l=>`<button data-l="${l.id}">${ikona(l,40)}<b>${esc(l.name)}</b><small>${l.rem?esc(l.rep?pon(l.rep)+(l.rep>0?' '+ura(l.at):''):kdaj(prvi(l))):T('brez opomnika','no reminder')}</small></button>`).join('');
+  k.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>slikaj(b.dataset.l));
+  const n=D.items.filter(x=>!x.done).length;
+  k.querySelector('.vsi').innerHTML=I('list',22)+T('Moji seznami','My lists')+(n?`<span class="st">${n}</span>`:'');
+}
+function rSez(){
+  const l=sez(cur), vse=D.items.filter(x=>x.list===l.id), a=vse.filter(x=>!x.done).sort((x,y)=>(y.due-x.due)||y.created-x.created), n=vse.filter(x=>x.done).sort((x,y)=>y.doneAt-x.doneAt);
+  const e=$('sez'), sc=e.querySelector('.tel'), top=sc&&e.dataset.l===l.id?sc.scrollTop:0, zs=e.querySelector('.zav')?e.querySelector('.zav').scrollLeft:0; e.dataset.l=l.id; e.className='zas c'+l.c;
+  const kos=x=>`<div class="kos${x.done?' nar':''}"><button class="sl" data-o="${x.id}" aria-label="${esc(x.name||T('Odpri','Open'))}">${x.photo?`<img loading="lazy" alt="" src="${slika(x,1)}">`:`<span class="nap">${esc(x.name)}</span>`}</button><button class="klj" data-k="${x.id}" role="checkbox" aria-checked="${x.done}" aria-label="${T('Narejeno','Done')}"><i>${I('ok',24,3)}</i></button>${x.name?`<b>${esc(x.name)}</b>`:'<b hidden></b>'}<small class="${x.due&&!x.done?'caka':''}">${esc(stanje(x))}</small></div>`;
+  e.innerHTML=`<div class="gl"><h1>${esc(l.name)}</h1><button id="sp" aria-label="${T('Pošlji seznam','Share list')}">${I('shr')}</button><button id="sn" aria-label="${T('Nastavitve','Settings')}">${I('set')}</button></div>
+  <div class="zav">${D.lists.map(q=>{ const c=D.items.filter(x=>x.list===q.id&&!x.done).length; return `<button data-z="${q.id}" class="c${q.c}${q.id===l.id?' on':''}">${I(q.i,20)}${esc(q.name)}${c?`<span class="st">${c}</span>`:''}</button>`; }).join('')}</div>
+  <div class="tel">${a.length?`<div class="mreza">${a.map(kos).join('')}</div>`:`<div class="praz">${ikona(l,44)}<p>${n.length?T('Vse je narejeno.','All done.'):T('Seznam je prazen. Slikaj prvo stvar.','This list is empty. Take the first photo.')}</p></div>`}
+  ${n.length?`<div class="raz"><span>${T('Narejeno','Done')} (${n.length})</span><button id="pob">${T('Pobriši','Clear')}</button></div><div class="mreza">${n.map(kos).join('')}</div>`:''}</div>
+  <button class="plk" id="fk" aria-label="${T('Slikaj','Take photo')}">${I('cam',34)}</button>`;
+  e.querySelector('.tel').scrollTop=top; const zv=e.querySelector('.zav'); zv.scrollLeft=zs; const on=zv.querySelector('.on'); if(on.offsetLeft+on.offsetWidth>zv.scrollLeft+zv.clientWidth||on.offsetLeft<zv.scrollLeft) zv.scrollLeft=on.offsetLeft-16;
+  $('sp').onclick=()=>poslji(l); $('sn').onclick=()=>pojdi('nas'); $('fk').onclick=()=>pojdi('kam');
+  e.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{ cur=b.dataset.z; rSez(); });
+  e.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>podrobno(stv(b.dataset.o)));
+  e.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>kljukica(stv(b.dataset.k)));
+  if(n.length) $('pob').onclick=()=>{ const st=D.items; D.items=D.items.filter(x=>!(x.list===l.id&&x.done)); shrani(); rSez(); obvesti(T('Narejeno je pobrisano','Done items cleared'),()=>{ D.items=st; shrani(); narisi(); }); };
+}
+function kljukica(x){
+  const prej=Object.assign({},x);
+  if(x.done){ const l=sez(x.list); Object.assign(x,{done:false,doneAt:0,created:Date.now(),due:false,next:prvi(l),rep:l.rem?l.rep:0}); }
+  else Object.assign(x,{done:true,doneAt:Date.now(),due:false,next:0});
+  shrani(); narisi();
+  obvesti(x.done?T('Narejeno','Done'):T('Spet na seznamu','Back on the list'),()=>{ Object.assign(x,prej); shrani(); narisi(); });
+}
+let obT=null;
+function obvesti(t,razv){
+  const o=$('ob'); clearTimeout(obT); o.innerHTML='<span></span>'+(razv?`<button>${T('Razveljavi','Undo')}</button>`:''); o.firstChild.textContent=t; o.style.bottom=zaslon==='sez'&&!$('dl').open?'114px':''; o.hidden=false;
+  if(razv) o.lastChild.onclick=()=>{ o.hidden=true; razv(); };
+  obT=setTimeout(()=>{ o.hidden=true; },4500);
+}
+
+// ─── Kamera ───
+let tok=null, vidno=true, zah=0;
+function ustavi(){ zah++; if(tok){ tok.getTracks().forEach(t=>t.stop()); tok=null; } const v=$('vid'); if(v) v.srcObject=null; }
+async function kamera(drugic){
+  if(!vidno||zaslon!=='kam'||tok) return;
+  const z=++zah;
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1440}}});
+    if(z!==zah||!vidno||zaslon!=='kam'){ s.getTracks().forEach(t=>t.stop()); return; }
+    tok=s; $('vid').srcObject=s; $('brez').hidden=true;
+  }catch(e){
+    if(z!==zah) return;
+    if(!drugic&&e&&(e.name==='NotReadableError'||e.name==='AbortError')){ setTimeout(()=>{ if(z===zah) kamera(true); },700); return; }
+    const ni=e&&e.name==='NotAllowedError', b=$('brez'); b.hidden=false;
+    b.innerHTML=I('cam',54,1.500)+`<p>${ni?T('Za slikanje potrebujem dovoljenje za kamero.','Camera permission is needed to take photos.'):T('Kamera ni na voljo.','The camera is not available.')}<br>${T('Medtem lahko izbereš sliko iz galerije ali stvar vpišeš.','You can still pick a photo from the gallery or type it in.')}</p>`+(ni?`<button class="gm c0 b" style="max-width:260px">${T('Dovoli kamero','Allow camera')}</button>`:'');
+    if(ni) b.lastChild.onclick=()=>{ if(b.dataset.x){ nat('appset'); } else { b.dataset.x=1; kamera(); } };
+  }
+}
+window.natHide=()=>{ vidno=false; ustavi(); };
+window.natShow=()=>{ vidno=true; if(D) kamera(); };
+function vJpg(src,sx,sy,sw,sh,max,q){
+  const k=Math.min(1,max/Math.max(sw,sh)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(sw*k)); c.height=Math.max(1,Math.round(sh*k));
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',q).split(',')[1];
+}
+function dodaj(l,src,sx,sy,sw,sh){
+  const x={id:nid(),list:l.id,name:'',note:'',photo:!!src,created:Date.now(),done:false,doneAt:0,next:prvi(l),rep:l.rem?l.rep:0,due:false};
+  if(src){ x.pv=x.created; const t=vJpg(src,sx,sy,sw,sh,480,.8); nat('photo',{id:x.id,b:vJpg(src,sx,sy,sw,sh,1600,.85),t}); Object.defineProperty(x,'mini',{value:'data:image/jpeg;base64,'+t}); }
+  D.items.push(x); return x;
+}
+function koncajDodaj(x){ shrani(); rKam(); if(x.next) nat('notif'); }
+function slikaj(id){
+  const l=sez(id), v=$('vid');
+  if(!tok||!v.videoWidth){ brezSlike(id); return; }
+  // Shranimo natanko to, kar je vidno na zaslonu
+  const r=v.getBoundingClientRect(), k=Math.max(r.width/v.videoWidth,r.height/v.videoHeight), w=r.width/k, h=r.height/k;
+  const x=dodaj(l,v,(v.videoWidth-w)/2,(v.videoHeight-h)/2,w,h);
+  const b=$('blisk'); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  koncajDodaj(x); shranjeno(x);
+}
+$('gal').onchange=function(){
+  const f=this.files[0]; this.value=''; if(!f) return;
+  const u=URL.createObjectURL(f), m=new Image();
+  m.onload=()=>{ izberiSez(T('Kam dam sliko?','Where should it go?'),`<img class="vel" alt="" src="${u}">`,l=>{ const x=dodaj(l,m,0,0,m.naturalWidth,m.naturalHeight); URL.revokeObjectURL(u); koncajDodaj(x); shranjeno(x); }); };
+  m.onerror=()=>{ URL.revokeObjectURL(u); obvesti(T('Te slike ni mogoče odpreti','This image cannot be opened')); }; m.src=u;
+};
+
+// ─── Spodnja okna ───
+let dlT=null, obZaprtju=null;
+function okno(h,c,zap){ const d=$('dl'); clearTimeout(dlT); $('ob').hidden=true; const z=obZaprtju; obZaprtju=null; if(d.open&&z) z(); d.className=c||''; d.innerHTML=h; obZaprtju=zap||null; if(!d.open) d.showModal(); d.scrollTop=0; if(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)) document.activeElement.blur(); return d; }
+// Najprej shrani vpisano, nato zapre; vse v istem koraku, da se nič ne izgubi
+function zapri(){ const d=$('dl'), z=obZaprtju; if(!d.open) return; clearTimeout(dlT); obZaprtju=null; if(z) z(); d.close(); }
+$('dl').addEventListener('cancel',e=>{ e.preventDefault(); zapri(); });
+$('dl').addEventListener('click',e=>{ if(e.target===$('dl')){ const r=$('dl').getBoundingClientRect(); if(e.clientY<r.top) zapri(); } });
+const mini=(x)=>x.photo?`<div class="th"><img alt="" data-id="${x.id}" data-t="1" src="${x.mini||slika(x,1)}"></div>`:'';
+const opis=x=>x.next?cap(kdaj(x.next))+(x.rep?', '+pon(x.rep):''):x.due?T('Čaka nate','Waiting for you'):T('Brez opomnika','No reminder');
+
+function shranjeno(x){
+  const l=sez(x.list), d=okno(`<div class="sv"><span class="ic">${I('ok',24,3)}</span><b>${T('Shranjeno v ','Saved to ')}${esc(l.name)}</b><button id="rz">${T('Razveljavi','Undo')}</button></div>
+  <div class="sr">${mini(x)}<input class="pl" id="im" maxlength="200" placeholder="${T('Ime (neobvezno)','Name (optional)')}" enterkeyhint="done" value="${esc(x.name)}"></div>
+  <button class="iz" id="ca">${I('clk',22)}<span>${esc(opis(x))}</span>${I('dn',22)}</button><button class="gm" id="na">${I('cam',22)}${T('Slikaj naslednje','Next photo')}</button><p class="pom">${T('Okno se zapre samo.','This closes by itself.')}</p>`,'c'+l.c);
+  dlT=setTimeout(zapri,6000);
+  const drzi=()=>{ clearTimeout(dlT); const p=d.querySelector('.pom'); if(p) p.textContent=''; };
+  $('im').onfocus=drzi; $('im').oninput=()=>{ x.name=$('im').value; }; $('im').onchange=()=>{ x.name=$('im').value.trim(); shrani(); }; $('im').onkeydown=e=>{ if(e.key==='Enter') zapri(); };
+  obZaprtju=()=>{ const v=$('im'); if(v&&v.value.trim()!==''&&stv(x.id)){ x.name=v.value.trim(); shrani(); } };
+  $('rz').onclick=()=>{ obZaprtju=null; D.items=D.items.filter(y=>y.id!==x.id); shrani(); zapri(); rKam(); }; $('na').onclick=zapri;
+  $('ca').onclick=()=>casi(x);
+}
+function izberiSez(nasl,vrh,fn){
+  const d=okno(`<div class="sv"><b>${nasl}</b><button id="zz">${T('Prekliči','Cancel')}</button></div><div style="margin-top:14px">${vrh}</div>${D.lists.map(l=>`<button class="gm b c${l.c}" data-l="${l.id}">${I(l.i,24)}${esc(l.name)}</button>`).join('')}`);
+  $('zz').onclick=zapri; d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>fn(sez(b.dataset.l)));
+}
+function brezSlike(){
+  izberiSez(T('Brez slike','Without a photo'),`<input class="pl" id="im" maxlength="200" placeholder="${T('Kaj?','What?')}">`,l=>{ const n=$('im').value.trim(); if(!n){ $('im').focus(); return; } const x=dodaj(l); x.name=n; koncajDodaj(x); shranjeno(x); });
+  $('im').focus();
+}
+function podrobno(x){
+  if(!x) return; const l=sez(x.list);
+  const d=okno(`${x.photo?`<img class="vel" alt="" data-id="${x.id}" src="${slika(x)}">`:''}<input class="pl" id="im" maxlength="200" placeholder="${T('Ime','Name')}" value="${esc(x.name)}">
+  ${x.done?'':`<label class="lb">${T('Opomni me','Remind me')}</label><button class="iz" id="ca">${I('clk',22)}<span>${esc(opis(x))}</span>${I('dn',22)}</button>`}
+  <label class="lb" for="op">${T('Opomba','Note')}</label><textarea class="pl" id="op" maxlength="4000" rows="3">${esc(x.note)}</textarea>
+  <label class="lb">${T('Seznam','List')}</label><div class="op">${D.lists.map(q=>`<button data-l="${q.id}" class="${q.id===l.id?'on':''}">${esc(q.name)}</button>`).join('')}</div>
+  <button class="gm b" id="nr">${I('ok',24,3)}${x.done?T('Spet na seznam','Back on the list'):T('Narejeno','Done')}</button><button class="gm p" id="zz">${T('Zapri','Close')}</button><button class="gm r" id="iz">${T('Izbriši','Delete')}</button>`,'c'+l.c);
+  const pob=()=>{ const i=$('im'), o=$('op'); if(i&&o&&stv(x.id)){ x.name=i.value.trim(); x.note=o.value.trim(); shrani(); narisi(); } }; obZaprtju=pob;
+  $('zz').onclick=zapri; if(!x.done) $('ca').onclick=()=>casi(x);
+  $('nr').onclick=()=>{ zapri(); kljukica(x); };
+  d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ x.list=b.dataset.l; cur=x.list; pob(); obZaprtju=null; podrobno(x); narisi(); });
+  $('iz').onclick=()=>{ zapri(); const st=D.items; D.items=D.items.filter(y=>y.id!==x.id); shrani(); narisi(); obvesti(T('Izbrisano','Deleted'),()=>{ D.items=st; shrani(); narisi(); }); };
+}
+const PON=[0,1,3,7,-1];
+function casi(x){
+  const l=sez(x.list), zv=ob(0,1200), hitro=[]; let next=x.next, rep=x.next||x.due?x.rep:l.rep;
+  if(zv>Date.now()+6e5) hitro.push([T('Nocoj 20:00','Tonight 20:00'),zv]);
+  hitro.push([T('Jutri ','Tomorrow ')+ura(l.at),ob(1,l.at)]); if(hitro.length<2) hitro.push([T('Čez 3 dni','In 3 days'),ob(3,l.at)]); hitro.push([T('Čez 1 teden','In 1 week'),ob(7,l.at)],[T('Brez opomnika','No reminder'),0]);
+  if(x.due&&!next) next=hitro[0][1];
+  const r=()=>{
+    const poc=t=>{ const d=new Date(t); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes()); };
+    const d=okno(`<div class="sr" style="margin-top:0">${mini(x)}<div style="min-width:0"><b style="font-size:19px;display:block">${esc(x.name||l.name)}</b><span style="color:var(--mut)">${T('Kdaj naj te spomnim?','When should I remind you?')}</span></div></div>
+    <div class="op">${hitro.map((h,i)=>`<button data-h="${i}" class="${h[1]===next?'on':''}">${h[0]}</button>`).join('')}</div>
+    <label class="lb" for="dt">${T('Datum in ura','Date and time')}</label><input type="datetime-local" class="pl" id="dt" value="${next?poc(next):''}">
+    ${next?`<label class="lb">${T('Dokler ne potrdim, ponovi','Repeat until done')}</label><div class="op t">${PON.map(p=>`<button data-p="${p}" class="${p===rep?'on':''}">${cap(p?pon(p):T('nikoli','never'))}</button>`).join('')}<button data-p="x" class="${PON.includes(rep)?'':'on'}">${PON.includes(rep)?T('Drugo …','Other …'):cap(pon(rep))}</button></div><div id="dr" hidden><label class="lb" for="dn">${T('Na koliko dni?','Every how many days?')}</label><input class="pl" id="dn" type="number" min="1" max="365" inputmode="numeric" value="${rep>0?rep:2}"></div>`:''}
+    ${next&&D.set.nag===false&&rep?`<p class="pom">${T('Ponavljanje je izklopljeno v nastavitvah.','Repeating is turned off in Settings.')}</p>`:''}
+    <button class="gm b" id="sh">${T('Shrani','Save')}</button>${x.due?`<button class="gm p" id="nr">${I('ok',22,3)}${T('Narejeno','Done')}</button>`:''}<button class="gm p" id="zz">${T('Prekliči','Cancel')}</button>`,'c'+l.c);
+    d.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{ next=hitro[b.dataset.h][1]; r(); });
+    $('dt').onchange=()=>{ const t=new Date($('dt').value).getTime(); if(t>0){ next=t; r(); } };
+    d.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ if(b.dataset.p==='x'){ $('dr').hidden=false; $('dn').focus(); $('dn').select(); } else { rep=+b.dataset.p; const s=d.scrollTop; r(); d.scrollTop=s; } });
+    $('zz').onclick=zapri; if(x.due) $('nr').onclick=()=>{ zapri(); kljukica(x); };
+    $('sh').onclick=()=>{
+      if(next&&!$('dr').hidden){ const n=Math.round(+$('dn').value); if(n>=1) rep=Math.min(365,n); }
+      if(next&&next<=Date.now()){ obvesti(T('Ta čas je že mimo','That time has already passed')); zapriOb(); return; }
+      x.next=next; x.rep=next?rep:0; x.due=false; shrani(); zapri(); narisi(); if(next) nat('notif');
+      obvesti(next?T('Opomnim te ','Reminder set: ')+kdaj(next):T('Brez opomnika','No reminder'));
+    };
+  };
+  r();
+}
+// obvestilo mora biti vidno tudi nad odprtim oknom
+function zapriOb(){ const p=document.createElement('p'); p.className='pom'; p.style.color='var(--red)'; p.textContent=$('ob').firstChild.textContent; $('ob').hidden=true; $('sh').after(p); }
+
+// ─── Nastavitve ───
+const stik=(id,on,b,s)=>`<button class="vr" id="${id}" role="switch" aria-checked="${!!on}"><div><b>${b}</b><small>${s}</small></div><i class="sti"></i></button>`;
+function rNas(){
+  const s=D.set, e=$('nas'), sc=e.querySelector('.tel'), top=sc?sc.scrollTop:0;
+  const ol=l=>!l.rem?T('Brez opomnika','No reminder'):cap(l.rep?pon(l.rep):T('enkrat','once'))+(l.rep<0?'':T(' ob ',' at ')+ura(l.at));
+  e.innerHTML=`<div class="gl" style="padding-left:6px"><button id="nz" aria-label="${T('Nazaj','Back')}">${I('back')}</button><h1>${T('Nastavitve','Settings')}</h1></div><div class="tel" style="padding-bottom:30px">
+  ${info.notif?'':`<button class="oz" id="on">${T('Obvestila so izklopljena','Notifications are off')}<small>${T('Brez njih te ne morem opomniti. Dotakni se tukaj in jih vklopi.','I cannot remind you without them. Tap here to turn them on.')}</small></button>`}
+  <h3 style="margin-top:6px">${T('Seznami','Lists')}</h3>${D.lists.map(l=>`<button class="vr" data-l="${l.id}">${ikona(l,22)}<div><b>${esc(l.name)}</b><small>${ol(l)}</small></div>${I('pen',20)}</button>`).join('')}<button class="crt" id="nl">${I('plus',20)}${T('Nov seznam','New list')}</button>
+  <h3>${T('Opomniki','Reminders')}</h3>${stik('ng',s.nag,T('Opominjaj, dokler ne potrdim','Keep reminding until done'),T('Vrne se ob naslednjem času, ne prej','Comes back at the next set time'))}${stik('qu',s.quiet,T('Ponoči tiho','Quiet at night'),T('Od ','From ')+ura(s.qf)+T(' do ',' to ')+ura(s.qt)+T(' brez obvestil',', no notifications'))}
+  ${s.quiet?`<div class="ure"><label for="qf">${T('Od','From')}</label><input type="time" id="qf" value="${uraP(s.qf)}"><label for="qt">${T('do','to')}</label><input type="time" id="qt" value="${uraP(s.qt)}"></div>`:''}
+  ${info.bat?'':`<button class="vr" id="bt"><div><b>${T('Opomniki zamujajo?','Reminders late?')}</b><small>${T('Dotakni se, poišči NePozabi in ga izvzemi iz varčevanja z baterijo','Tap, find NePozabi and exclude it from battery optimisation')}</small></div></button>`}
+  <h3>${T('Videz','Appearance')}</h3><div class="seg"><button data-t="light" class="${s.theme==='dark'?'':'on'}">${T('Svetel','Light')}</button><button data-t="dark" class="${s.theme==='dark'?'on':''}">${T('Temen','Dark')}</button></div>
+  <h3>Jezik / Language</h3><div class="seg"><button data-j="sl" class="${slo()?'on':''}">Slovenščina</button><button data-j="en" class="${slo()?'':'on'}">English</button></div>
+  <h3>${T('Varnostna kopija','Backup')}</h3><div class="seg" style="background:none;padding:0;gap:8px"><button id="ex" style="background:var(--card);color:var(--text)">${T('Shrani kopijo','Save backup')}</button><button id="im2" style="background:var(--card);color:var(--text)">${T('Obnovi','Restore')}</button></div>
+  <p class="pom">${T('Slike in seznami so samo na tem telefonu.','Photos and lists stay on this phone only.')}<br>NePozabi ${esc(window.NPN?NPN.v:'')}</p></div>`;
+  e.querySelector('.tel').scrollTop=top;
+  $('nz').onclick=()=>pojdi('kam'); if(!info.notif) $('on').onclick=()=>nat('notifset'); if(!info.bat) $('bt').onclick=()=>nat('bat');
+  e.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>uredi(sez(b.dataset.l))); $('nl').onclick=()=>uredi(null);
+  const sp=()=>{ shrani(); tema(); rNas(); };
+  $('ng').onclick=()=>{ s.nag=!s.nag; sp(); }; $('qu').onclick=()=>{ s.quiet=!s.quiet; sp(); };
+  if(s.quiet) for(const k of ['qf','qt']) $(k).onchange=()=>{ const m=vMin($(k).value); if(m!=null){ s[k]=m; sp(); } };
+  e.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ s.theme=b.dataset.t; sp(); }); e.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{ s.lang=b.dataset.j; sp(); });
+  $('ex').onclick=()=>nat('export'); $('im2').onclick=()=>vprasaj(T('Obnova zamenja vse sedanje sezname in stvari.','Restoring replaces all current lists and items.'),T('Izberi kopijo','Choose backup'),()=>nat('import'));
+}
+function vprasaj(t,g,fn){ okno(`<p style="font-size:18px;font-weight:600">${t}</p><button class="gm" id="da">${g}</button><button class="gm p" id="zz">${T('Prekliči','Cancel')}</button>`); $('zz').onclick=zapri; $('da').onclick=()=>{ zapri(); fn(); }; }
+function uredi(o){
+  const l=o?Object.assign({},o):{id:nid(),name:'',c:[0,1,2,3,4,5,6,7].find(c=>!D.lists.some(q=>q.c===c))||0,i:'home',rem:true,at:540,first:1,rep:1,snz:1};
+  const r=()=>{
+    const d=$('dl'), s=d.open?d.scrollTop:0;
+    okno(`<div class="sv"><span class="ic">${I(l.i,22)}</span><b>${o?T('Uredi seznam','Edit list'):T('Nov seznam','New list')}</b></div><input class="pl" id="im" maxlength="40" style="margin-top:14px" placeholder="${T('Ime seznama','List name')}" value="${esc(l.name)}">
+    <label class="lb">${T('Ikona in barva','Icon and colour')}</label><div class="op k">${LIK.map(k=>`<button data-i="${k}" class="${k===l.i?'on':''}" aria-label="${k}">${I(k,22)}</button>`).join('')}</div><div class="op k b" style="margin-top:9px">${[0,1,2,3,4,5,6,7].map(c=>`<button data-c="${c}" class="c${c}" aria-label="${T('Barva','Colour')} ${c+1}">${c===l.c?I('ok',22,3):''}</button>`).join('')}</div>
+    <div style="margin:16px -14px 0">${stik('rm',l.rem,T('Privzeti opomnik','Default reminder'),T('Za vsako novo stvar na seznamu','For every new item on this list'))}</div>
+    ${l.rem?`<label class="lb" style="margin-top:4px" for="at">${T('Ob uri','At')}</label><input type="time" class="pl" id="at" value="${uraP(l.at)}">
+    <label class="lb">${T('Prvič','First time')}</label><div class="op t">${[[0,T('Danes','Today')],[1,T('Jutri','Tomorrow')],[3,T('Čez 3 dni','In 3 days')],[7,T('Čez 7 dni','In 7 days')],[14,T('Čez 14 dni','In 14 days')],[30,T('Čez 30 dni','In 30 days')]].map(p=>`<button data-f="${p[0]}" class="${p[0]===l.first?'on':''}">${p[1]}</button>`).join('')}</div>
+    <label class="lb">${T('Dokler ne potrdim, ponovi','Repeat until done')}</label><div class="op t">${[0,1,3,7,14,-1].map(p=>`<button data-p="${p}" class="${p===l.rep?'on':''}">${cap(p?pon(p):T('nikoli','never'))}</button>`).join('')}</div>`:''}
+    <label class="lb">${T('Gumb Odloži prestavi za','Snooze button postpones by')}</label><div class="op t">${[-1,-3,1,2,3,7].map(p=>`<button data-s="${p}" class="${p===l.snz?'on':''}">${dni(p)}</button>`).join('')}</div>
+    <button class="gm b" id="sh">${T('Shrani','Save')}</button><button class="gm p" id="zz">${T('Prekliči','Cancel')}</button>${o&&D.lists.length>1?`<button class="gm r" id="iz">${T('Izbriši seznam','Delete list')}</button>`:''}`,'c'+l.c);
+    d.scrollTop=s; const vz=()=>{ l.name=$('im').value; }; const kl=(a,k,f)=>d.querySelectorAll('[data-'+a+']').forEach(b=>b.onclick=()=>{ vz(); l[k]=f(b.dataset[a]); r(); });
+    kl('i','i',String); kl('c','c',Number); kl('f','first',Number); kl('p','rep',Number); kl('s','snz',Number);
+    $('rm').onclick=()=>{ vz(); l.rem=!l.rem; r(); }; if(l.rem) $('at').onchange=()=>{ const m=vMin($('at').value); if(m!=null) l.at=m; };
+    $('zz').onclick=zapri;
+    $('sh').onclick=()=>{ vz(); l.name=l.name.trim(); if(!l.name){ $('im').focus(); return; } if(o) Object.assign(o,l); else D.lists.push(l); shrani(); zapri(); narisi(); };
+    if($('iz')) $('iz').onclick=()=>{ const n=D.items.filter(x=>x.list===o.id).length; vprasaj(T('Izbrišem seznam »'+esc(o.name)+'«'+(n?' in vse na njem ('+n+')':'')+'?','Delete the list “'+esc(o.name)+'”'+(n?' and everything on it ('+n+')':'')+'?'),T('Izbriši','Delete'),()=>{ D.lists=D.lists.filter(q=>q!==o); D.items=D.items.filter(x=>x.list!==o.id); if(cur===o.id) cur=D.lists[0].id; shrani(); narisi(); }); };
+  };
+  r();
+}
+
+// ─── Pošlji seznam: ena slika s sličicami in besedilo ───
+async function poslji(l){
+  const a=D.items.filter(x=>x.list===l.id&&!x.done).sort((x,y)=>y.created-x.created);
+  if(!a.length){ obvesti(T('Seznam je prazen','This list is empty')); return; }
+  const text=l.name+':\n'+a.map(x=>'• '+(x.name||T('(na sliki)','(see photo)'))).join('\n'), s=a.filter(x=>x.photo).slice(0,30); let b='';
+  if(s.length) try{
+    const sl=await Promise.all(s.map(x=>new Promise(k=>{ const m=new Image(); m.onload=()=>k([x,m]); m.onerror=()=>k(null); m.src=slika(x,1); }))), g=sl.filter(Boolean);
+    if(g.length){
+      const n=Math.min(3,g.length), w=360, r=12, vis=w+46, c=document.createElement('canvas'); c.width=n*(w+r)+r; c.height=70+Math.ceil(g.length/n)*(vis+r)+r;
+      const q=c.getContext('2d'); q.fillStyle='#f5f7f6'; q.fillRect(0,0,c.width,c.height); q.fillStyle='#18211f'; q.font='bold 34px sans-serif'; q.fillText(l.name,r+4,48,c.width-2*r);
+      g.forEach(([x,m],i)=>{ const X=r+(i%n)*(w+r), Y=70+Math.floor(i/n)*(vis+r), d=Math.min(m.naturalWidth,m.naturalHeight); q.drawImage(m,(m.naturalWidth-d)/2,(m.naturalHeight-d)/2,d,d,X,Y,w,w); q.font='bold 26px sans-serif'; let t=x.name; while(t&&q.measureText(t).width>w) t=t.slice(0,-2); q.fillText(t===x.name?t:t.slice(0,-1)+'…',X+2,Y+w+32); });
+      b=c.toDataURL('image/jpeg',.85).split(',')[1];
+    }
+  }catch(e){ b=''; }
+  nat('share',{text,b});
+}
+window.natBack=function(){ if($('dl').open){ zapri(); return true; } if(zaslon!=='kam'){ pojdi('kam'); return true; } return false; };
+nat('sync');
+</script>
+</body>
+</html>
