@@ -221,7 +221,7 @@ public class MainActivity extends Activity {
                 Opomniki.razporedi(this, Shramba.beri(this));
                 sporoci("Podatki so obnovljeni", "Data restored");
                 poslji();
-            } catch (IOException | RuntimeException e) { sporoci("To ni kopija aplikacije NePozabi", "This is not a NePozabi backup"); }
+            } catch (IOException | RuntimeException e) { sporoci("To ni kopija aplikacije NePozabi", "This is not a Badger Me backup"); }
         }
     }
 

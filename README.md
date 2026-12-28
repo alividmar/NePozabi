@@ -17,8 +17,10 @@ Potrebuješ Android 7.0 ali novejši. Datoteko `.apk` dobiš med **Releases**.
 
 ---
 
-# NePozabi for Android
+# Badger Me for Android
 
 **Take a photo, tap a list, forget about it. Your phone will remind you.**
+
+Badger Me is the English name of NePozabi (Slovenian for “don’t forget”). The name under the icon follows your phone’s language.
 
 Snap the empty milk carton for the shopping list, the old radio you want to sell, or the TV that needs a repair. One tap takes the photo, saves it and sets a reminder that repeats until you press **Done**. Lists, colours and default reminders are yours to set. Quiet at night. No ads, account or tracking; photos and lists stay on your phone. Requires Android 7.0 or newer.

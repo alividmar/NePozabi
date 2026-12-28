@@ -172,7 +172,7 @@ final class Opomniki {
         kanal(c, sl);
         String id = o.optString("id"), ime = o.optString("name").trim();
         JSONObject l = Shramba.seznam(d, o.optString("list"));
-        String sez = l.optString("name", "NePozabi"), op = o.optString("note").trim();
+        String sez = l.optString("name", sl ? "NePozabi" : "Badger Me"), op = o.optString("note").trim();
         int rep = Shramba.nast(d).optBoolean("nag", true) ? o.optInt("rep") : 0;
         String kdaj = rep == 0 ? "" : " · " + (sl ? rep == 1 ? "vsak dan, dokler ne potrdiš" : "spet čez " + zaCas(rep, true) : rep == 1 ? "daily until done" : "again in " + zaCas(rep, false));
         Notification.Builder b = graditelj(c)
