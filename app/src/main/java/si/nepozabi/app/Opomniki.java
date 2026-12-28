@@ -22,7 +22,7 @@ import java.util.Set;
 
 /** Razpored budilke in obvestila. Vedno je nastavljena ena sama budilka: za prvi naslednji opomnik. */
 final class Opomniki {
-    static final String KANAL = "opomniki", ZDAJ = "si.nepozabi.ZDAJ", NAREJENO = "si.nepozabi.NAREJENO", ODLOZI = "si.nepozabi.ODLOZI", ODPRI = "odpri";
+    static final String KANAL = "opomniki", ZDAJ = "si.nepozabi.ZDAJ", NAREJENO = "si.nepozabi.NAREJENO", ODLOZI = "si.nepozabi.ODLOZI", ODPRI = "odpri", PREIZKUS = "si.nepozabi.PREIZKUS";
     private static final String SKUPINA = "nepozabi", POVZETEK = "#povzetek";
 
     private Opomniki() { }
@@ -93,7 +93,24 @@ final class Opomniki {
             if (vseh > 1) povzetek(c, d, vseh);
         }
         razporedi(c, d);
-        MainActivity.osvezi();
+        if (!novi.isEmpty()) MainActivity.osvezi();
+    }
+
+    /** Preizkus gre po isti poti kot pravi opomnik: budilka, sprejemnik, obvestilo. */
+    static void nastaviPreizkus(Context c) {
+        PendingIntent p = PendingIntent.getBroadcast(c, 4, new Intent(c, Sprejemnik.class).setAction(PREIZKUS), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        long t = System.currentTimeMillis() + 10_000L;
+        if (tocno(c)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
+        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, p);
+    }
+
+    static void preizkus(Context c) {
+        boolean sl = Shramba.slovensko(Shramba.beri(c));
+        kanal(c, sl);
+        nm(c).notify(POVZETEK, 3, graditelj(c).setGroup(null).setAutoCancel(true).setContentIntent(odpri(c, ""))
+                .setContentTitle(sl ? "Opomniki delujejo" : "Reminders work")
+                .setContentText(sl ? "Tako te bom opomnil." : "This is how I will remind you.").build());
     }
 
     static void narejeno(Context c, String id) {

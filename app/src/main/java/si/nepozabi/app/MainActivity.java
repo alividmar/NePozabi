@@ -3,6 +3,8 @@ package si.nepozabi.app;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
@@ -163,7 +165,11 @@ public class MainActivity extends Activity {
     private void poslji() {
         JSONObject i = new JSONObject();
         try {
-            i.put("notif", Opomniki.nm(this).areNotificationsEnabled());
+            NotificationManager nm = Opomniki.nm(this);
+            NotificationChannel k = Build.VERSION.SDK_INT >= 26 ? nm.getNotificationChannel(Opomniki.KANAL) : null;
+            boolean kanal = Build.VERSION.SDK_INT < 26 || k == null || k.getImportance() != NotificationManager.IMPORTANCE_NONE;
+            i.put("notif", nm.areNotificationsEnabled() && kanal);
+            i.put("dnd", nm.getCurrentInterruptionFilter() > NotificationManager.INTERRUPTION_FILTER_ALL);
             i.put("bat", ((PowerManager) getSystemService(POWER_SERVICE)).isIgnoringBatteryOptimizations(getPackageName()));
         } catch (JSONException ignored) { }
         // Podatke predamo kot niz, da imena ne morejo postati koda
@@ -176,7 +182,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); vzemi(i); }
     @Override protected void onStart() { super.onStart(); zivi = this; web.onResume(); }
-    @Override protected void onResume() { super.onResume(); poslji(); js("window.natShow&&natShow()"); }
+    @Override protected void onResume() { super.onResume(); Opomniki.sprozi(this, false); poslji(); js("window.natShow&&natShow()"); }
     @Override protected void onPause() { js("window.natHide&&natHide()"); super.onPause(); }
     @Override protected void onStop() { web.onPause(); super.onStop(); }
     @Override protected void onDestroy() {
@@ -257,6 +263,11 @@ public class MainActivity extends Activity {
                 zazeni(n, 0);
                 break;
             case "appset": zazeni(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())), 0); break;
+            case "test": Opomniki.nastaviPreizkus(this); break;
+            case "url":
+                Uri u = Uri.parse(o.optString("u"));
+                if ("https".equals(u.getScheme())) zazeni(new Intent(Intent.ACTION_VIEW, u), 0);
+                break;
             case "bat": zazeni(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS), 0); break;
             case "bar": barve(o.optBoolean("dark")); break;
             case "share":

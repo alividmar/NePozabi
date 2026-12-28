@@ -14,6 +14,7 @@ public class Sprejemnik extends BroadcastReceiver {
         String id = u == null ? "" : u.getSchemeSpecificPart();
         switch (a) {
             case Opomniki.NAREJENO: Opomniki.narejeno(c, id); break;
+            case Opomniki.PREIZKUS: Opomniki.preizkus(c); break;
             case Opomniki.ODLOZI: Opomniki.odlozi(c, id); break;
             case Intent.ACTION_BOOT_COMPLETED:
             case Intent.ACTION_MY_PACKAGE_REPLACED: Opomniki.sprozi(c, true); break;
